@@ -4,9 +4,11 @@
 window.WORKS = [
  {cat:'v',id:'hanadi',title:'Hanadi',kind:'منتجات عناية'},
  {cat:'v',id:'seafood',title:'مطعم البحر الأبيض المتوسط',kind:'مأكولات بحرية'},
+ {cat:'s',id:'s-hanadi',title:'Hanadi Beauty',kind:'متجر منتجات عناية',url:'https://hanadibeauty.com/'},
  {cat:'v',id:'rula',title:'Dr. Rula Elhaj',kind:'عيادة أسنان'},
  {cat:'m',id:'m-shaban',title:'Shaban Express',kind:'توصيل طرود'},
  {cat:'v',id:'travela',title:'Travela',kind:'سياحة وسفر'},
+ {cat:'s',id:'s-muvara',title:'Muvara',kind:'متجر أزياء',url:'https://muvara.store/'},
  {cat:'v',id:'svetee',title:'Svete',kind:'أزياء'},
  {cat:'m',id:'m-fida',title:'المحامية فداء مسلماني',kind:'محاماة'},
  {cat:'v',id:'nabulsi',title:'النابلسي',kind:'قطع سيارات'},

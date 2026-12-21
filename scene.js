@@ -57,7 +57,9 @@ const s=screen(3.8,2.4,.07,(x,w,h)=>{
   rr(x,'#1c6fe8',w*.03,h*.15,w*.94,h*.42,16);rr(x,'#fff',w*.58,h*.24,w*.34,20,8);rr(x,'#fff',w*.68,h*.31,w*.24,20,8);rr(x,'#ffc62e',w*.77,h*.42,w*.15,h*.08,9);
   disc(x,'#4fa0ff',w*.25,h*.36,h*.17);x.strokeStyle='#fff';x.lineWidth=13;x.beginPath();x.arc(w*.25,h*.37,h*.1,Math.PI,0);x.stroke();rr(x,'#ffc62e',w*.25-h*.13,h*.36,24,42,10);rr(x,'#ffc62e',w*.25+h*.13-24,h*.36,24,42,10);
   ['#7fd0ff','#ffd980','#c9dcff','#a7e0ff'].forEach((c,i)=>{const X=w*(.03+i*.2425);rr(x,'#fff',X,h*.62,w*.2125,h*.35,12);rr(x,c,X+8,h*.62+8,w*.2125-16,h*.2,8);rr(x,'#061640',X+w*.09,h*.865,w*.11,9,4);rr(x,'#1c6fe8',X+w*.13,h*.91,w*.07,11,5)})});
-s.position.z=.064;lid.add(s);lid.position.set(0,1.3,-1.28);lid.rotation.x=-.24;lid.position.y=1.24;lid.position.z=-1.55;
+s.position.z=.064;lid.add(s);
+new T.TextureLoader().load('media/lap.jpg',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;s.material.map=t;s.material.needsUpdate=true}); // متجر حقيقي على الشاشة
+lid.position.set(0,1.3,-1.28);lid.rotation.x=-.24;lid.position.y=1.24;lid.position.z=-1.55;
 const keys=screen(3.4,1.15,.06,(x,w,h)=>{x.fillStyle='#0a1433';x.fillRect(0,0,w,h);for(let r=0;r<4;r++)for(let i=0;i<13;i++)rr(x,'#2a3c74',8+i*(w-12)/13,8+r*(h-12)/4,(w-12)/13-6,(h-12)/4-6,5)});
 keys.rotation.x=-Math.PI/2;keys.position.set(0,.075,-.5);
 const pad=screen(1.2,.75,.06,(x,w,h)=>{x.fillStyle='#93a7d4';x.fillRect(0,0,w,h)});pad.rotation.x=-Math.PI/2;pad.position.set(0,.075,.6);

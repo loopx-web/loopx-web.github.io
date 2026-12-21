@@ -36,7 +36,7 @@ const draw=()=>{
 };
 const open=i=>{
   at=(i+list.length)%list.length;const w=list[at],f=film(w);peek(null);
-  $('box').className=f||w.cat==='d'?'tall':'';
+  $('box').className=f||w.cat==='d'||w.cat==='s'?'tall':'';
   $('show').innerHTML=f?`<video src="media/${esc(w.id)}.mp4" poster="media/${esc(w.id)}.jpg" controls playsinline autoplay></video>`:`<img src="media/${esc(w.id)}.jpg" alt="${esc(w.title)}">`;
   $('bt').textContent=w.title;$('bk').textContent=cats[w.cat]+'، '+w.kind;
   $('acts').innerHTML=(w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:'')+(list.length>1?'<button data-go="-1">السابق</button><button data-go="1">التالي</button>':'')+'<button data-x>إغلاق</button>';

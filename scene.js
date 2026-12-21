@@ -1,0 +1,120 @@
+import * as T from 'three';
+import {RoomEnvironment} from './vendor/RoomEnvironment.js';
+import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js';
+
+const cv=document.getElementById('gl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.92;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,60);cam.position.z=13;
+const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.03).texture;scene.environmentIntensity=.75;
+const key=new T.DirectionalLight('#ffffff',2.6);key.position.set(-4,7,8);scene.add(key);
+const rim=new T.PointLight('#3d9bff',90,30);rim.position.set(6,-3,-3);scene.add(rim);
+const warm=new T.PointLight('#ffc62e',28,20);warm.position.set(-6,-3,4);scene.add(warm);
+
+const gloss=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.24,metalness:.05,clearcoat:1,clearcoatRoughness:.12,...o});
+const M={dark:gloss('#0a1433',{metalness:.5,roughness:.3}),white:gloss('#f4f8ff'),sun:gloss('#ffb400'),blue:gloss('#1c6fe8'),sky:gloss('#6cc6ff'),metal:gloss('#b9c9ea',{metalness:.85,roughness:.28})};
+const mesh=(g,m,p=[0,0,0],r=[0,0,0])=>{const o=new T.Mesh(g,m);o.position.set(...p);o.rotation.set(...r);return o};
+const box=(w,h,d,r)=>new RoundedBoxGeometry(w,h,d,5,r);
+const group=(...a)=>{const g=new T.Group();g.add(...a);return g};
+const screen=(w,h,rad,paint)=>{
+  const k=640/Math.max(w,h),c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d');
+  x.beginPath();x.roundRect(0,0,c.width,c.height,rad*k);x.clip();paint(x,c.width,c.height);
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;
+  return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));
+};
+const rr=(x,c,...a)=>{x.fillStyle=c;x.beginPath();x.roundRect(...a);x.fill()};
+const disc=(x,c,a,b,r)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+
+// الحلقة
+class Loop extends T.Curve{getPoint(u,v=new T.Vector3()){const t=u*Math.PI*2,k=1+Math.sin(t)**2*.75;return v.set(2.75*Math.cos(t)/k,3.5*Math.sin(t)*Math.cos(t)/k,.56*Math.sin(t))}}
+const curve=new Loop(),tube=new T.TubeGeometry(curve,320,.43,40,true);
+{const p=tube.attributes.position,col=[],a=new T.Color('#0d55e0'),b=new T.Color('#2f9bff'),c=new T.Color('#a6e2ff'),q=new T.Color();
+for(let i=0;i<p.count;i++){const s=(p.getX(i)+3.2)/6.4;s<.5?q.lerpColors(a,b,s*2):q.lerpColors(b,c,s*2-1);col.push(q.r,q.g,q.b)}
+tube.setAttribute('color',new T.Float32BufferAttribute(col,3))}
+const ring=mesh(new T.TorusGeometry(.5,.075,20,60),M.sun),spark=mesh(new T.SphereGeometry(.24,40,28),M.sun,[2.75,1.65,.2]);
+const loop=group(mesh(tube,gloss('#ffffff',{vertexColors:true,roughness:.18})),ring,spark);
+
+// هاتف الفيديو
+const phone=group(mesh(box(1.72,3.5,.2,.1),M.metal),mesh(box(1.66,3.44,.22,.11),M.dark));
+{const s=screen(1.54,3.3,.17,(x,w,h)=>{
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b2f8f');g.addColorStop(.45,'#ff9d3c');g.addColorStop(.6,'#ffd36b');x.fillStyle=g;x.fillRect(0,0,w,h);
+  disc(x,'#fff3cf',w*.62,h*.42,w*.17);
+  [['#e2801c',.55,.1],['#a84a1b',.66,-.09],['#3d1d3a',.78,.07]].forEach(([c,y,b])=>{x.fillStyle=c;x.beginPath();x.moveTo(0,h*(y+b*.4));x.bezierCurveTo(w*.35,h*(y-b),w*.6,h*(y+b),w,h*(y-b*.5));x.lineTo(w,h);x.lineTo(0,h);x.fill()});
+  rr(x,'#fff',w*.08,h*.93,w*.84,h*.011,4);rr(x,'#ffc62e',w*.08,h*.93,w*.38,h*.011,4);disc(x,'#ffc62e',w*.46,h*.9355,w*.03);rr(x,'#0a1433',w*.34,h*.02,w*.32,h*.026,20)});
+s.position.z=.116;phone.add(s);
+const tri=new T.Shape();tri.moveTo(-.13,.2);tri.lineTo(.22,0);tri.lineTo(-.13,-.2);
+const pb=group(mesh(new T.CylinderGeometry(.44,.44,.13,56),M.white,[0,0,0],[Math.PI/2,0,0]),mesh(new T.ExtrudeGeometry(tri,{depth:.06,bevelSize:.03,bevelThickness:.03,bevelSegments:4}),M.blue,[0,0,.06]));
+pb.position.set(0,-.05,.42);phone.add(pb)}
+
+// لابتوب المتجر
+const lap=new T.Group();
+{const lid=group(mesh(box(4,2.6,.12,.06),M.metal));
+const s=screen(3.8,2.4,.07,(x,w,h)=>{
+  x.fillStyle='#f3f7ff';x.fillRect(0,0,w,h);rr(x,'#fff',0,0,w,h*.12);disc(x,'#1c6fe8',w*.95,h*.06,9);rr(x,'#061640',w*.84,h*.045,w*.08,12,6);[.6,.5,.4].forEach(p=>rr(x,'#b9c9ea',w*p,h*.05,w*.06,9,5));rr(x,'#ffc62e',w*.03,h*.03,w*.12,h*.065,8);
+  rr(x,'#1c6fe8',w*.03,h*.15,w*.94,h*.42,16);rr(x,'#fff',w*.58,h*.24,w*.34,20,8);rr(x,'#fff',w*.68,h*.31,w*.24,20,8);rr(x,'#ffc62e',w*.77,h*.42,w*.15,h*.08,9);
+  disc(x,'#4fa0ff',w*.25,h*.36,h*.17);x.strokeStyle='#fff';x.lineWidth=13;x.beginPath();x.arc(w*.25,h*.37,h*.1,Math.PI,0);x.stroke();rr(x,'#ffc62e',w*.25-h*.13,h*.36,24,42,10);rr(x,'#ffc62e',w*.25+h*.13-24,h*.36,24,42,10);
+  ['#7fd0ff','#ffd980','#c9dcff','#a7e0ff'].forEach((c,i)=>{const X=w*(.03+i*.2425);rr(x,'#fff',X,h*.62,w*.2125,h*.35,12);rr(x,c,X+8,h*.62+8,w*.2125-16,h*.2,8);rr(x,'#061640',X+w*.09,h*.865,w*.11,9,4);rr(x,'#1c6fe8',X+w*.13,h*.91,w*.07,11,5)})});
+s.position.z=.064;lid.add(s);lid.position.set(0,1.3,-1.28);lid.rotation.x=-.24;lid.position.y=1.24;lid.position.z=-1.55;
+const keys=screen(3.4,1.15,.06,(x,w,h)=>{x.fillStyle='#0a1433';x.fillRect(0,0,w,h);for(let r=0;r<4;r++)for(let i=0;i<13;i++)rr(x,'#2a3c74',8+i*(w-12)/13,8+r*(h-12)/4,(w-12)/13-6,(h-12)/4-6,5)});
+keys.rotation.x=-Math.PI/2;keys.position.set(0,.075,-.5);
+const pad=screen(1.2,.75,.06,(x,w,h)=>{x.fillStyle='#93a7d4';x.fillRect(0,0,w,h)});pad.rotation.x=-Math.PI/2;pad.position.set(0,.075,.6);
+const all=group(mesh(box(4,.14,2.6,.07),M.metal),lid,keys,pad);all.position.y=-.9;lap.add(all)}
+
+// مكبّر الإعلانات
+const horn=new T.Group();
+{const prof=[[.38,-.9],[.42,-.6],[.55,0],[.8,.6],[1.2,1.1],[1.42,1.26],[1.42,1.34],[1.32,1.32],[1.08,1.12],[.68,.55],[.4,-.05],[.05,-.2]].map(p=>new T.Vector2(...p));
+const lathe=mesh(new T.LatheGeometry(new T.SplineCurve(prof).getPoints(90),72),gloss('#ffffff',{side:T.DoubleSide}));
+const parts=group(lathe,mesh(new T.TorusGeometry(1.38,.085,20,80),M.sun,[0,1.3,0],[Math.PI/2,0,0]),mesh(new T.CylinderGeometry(.55,.5,.75,56),M.blue,[0,-1.1,0]),mesh(new T.SphereGeometry(.5,40,24,0,7,Math.PI/2,Math.PI/2),M.blue,[0,-1.47,0]),mesh(new T.SphereGeometry(.24,32,24),M.sun,[0,.2,0]));
+parts.rotation.z=-Math.PI/2+.25;const grip=mesh(box(.42,1.25,.42,.18),M.blue,[-.75,-1,0],[0,0,.22]);
+const wave=(r,x)=>mesh(new T.TorusGeometry(r,.075,16,48,1.3),M.sky,[x,.36,0],[0,0,-.4]);
+horn.add(parts,grip,wave(1.15,1),wave(1.65,1.05));horn.children.forEach(o=>o.position.x-=.35)}
+
+// صور الأماكن المؤقتة من نفس المجسمات
+const things={v:[phone,[.08,-.5,.08],8.6,0],s:[lap,[.28,.55,0],10.2,0],a:[horn,[.1,-.45,.1],10.4,0]};
+{const art={};R.setPixelRatio(1);R.setSize(560,700,false);const c=new T.PerspectiveCamera(32,.8,.1,60);
+for(const k in things){const [o,r,z]=things[k];scene.add(o);o.rotation.set(...r);c.position.z=z;R.render(scene,c);art[k]=cv.toDataURL('image/png');scene.remove(o)}
+window.setArt?.(art)}
+
+// مواضع كل مجسم بكل قسم: [x,y,z, rx,ry,rz, حجم]
+const K=[
+ [loop,[[0,.1,0,.05,.35,-.08,1],[-.3,.3,-4,.3,1,.3,.95],[.3,.2,-4,-.2,2.2,-.3,.95],[0,.3,-4,.3,3.4,.25,.95],[0,0,-3,0,5,0,.9],[0,.1,0,.1,6.6,-.1,1]]],
+ [phone,[[-1.75,-1.4,2.3,.1,.45,.16,.5],[0,0,1.2,.05,.5,.08,1.12],[-10,8,-2,.5,2,.5,.5],[-11,8,-3,0,3,0,.4],[-11,8,-3,0,3,0,.4],[-1.75,-1.45,2.3,.1,6.8,.2,.42]]],
+ [lap,[[2,-1.45,2,.25,-.5,.03,.46],[3,-9,-2,.6,-2,.3,.4],[0,.15,.6,.3,.5,0,1.08],[4,10,-3,.5,2,0,.4],[4,10,-3,.5,2,0,.4],[2,-1.5,2,.25,5.8,0,.4]]],
+ [horn,[[-1.75,1.75,2.2,.1,-.4,.2,.42],[-11,-8,-3,0,-2,0,.4],[-11,-8,-3,0,-1.6,0,.4],[0,0,1,.1,-.4,.05,1.08],[4,-10,-3,0,1,0,.4],[-1.75,1.75,2.2,.1,-.4,.2,.38]]]
+];
+const stage=new T.Group();scene.add(stage);
+const holds=K.map(([o])=>{o.rotation.set(0,0,0);const h=group(o);stage.add(h);return h});
+const secs=[...document.querySelectorAll('.scene'),document.getElementById('work')].sort((a,b)=>a.offsetTop-b.offsetTop);
+let mids=[],narrow=false,cur=0,mx=0,my=0,sx=0,sy=0,on=false,W=0;
+const target=()=>{const y=scrollY+innerHeight/2;if(y<=mids[0])return 0;for(let i=1;i<mids.length;i++)if(y<mids[i]){let f=(y-mids[i-1])/(mids[i]-mids[i-1]);f=T.MathUtils.smoothstep(f,.18,.82);return i-1+f}return mids.length-1};
+const size=()=>{
+  mids=secs.map(s=>s.offsetTop+s.offsetHeight/2);
+  const w=cv.clientWidth,h=cv.clientHeight;W=w;narrow=w<=760;
+  R.setPixelRatio(Math.min(devicePixelRatio,narrow?1.75:2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const vh=2*cam.position.z*Math.tan(cam.fov*Math.PI/360),vw=vh*cam.aspect;
+  if(narrow){stage.scale.setScalar(Math.min(vw/7,vh*.46/4.6));stage.position.set(0,vh*.17,0)}
+  else{stage.scale.setScalar(Math.min(vw*.5/6.9,vh*.8/4.9));stage.position.set(-Math.min(vw*.23,4),0,0)}
+};
+const v=new T.Vector3(),tan=new T.Vector3(),Z=new T.Vector3(0,0,1);
+const pose=t=>{
+  const a=Math.min(Math.floor(cur),K[0][1].length-2),f=cur-a;
+  K.forEach(([o,k],i)=>{const p=k[a].map((n,j)=>n+(k[a+1][j]-n)*f),h=holds[i],b=t*.9+i*1.7;
+    if(narrow&&p[1]<-1.5){p[0]+=Math.sign(p[0])*(-1.5-p[1])*1.6;p[1]=-1.5} // على الموبايل يطلع من الجنب مش من فوق النص
+    h.position.set(p[0],p[1]+Math.sin(b)*.07,p[2]);h.rotation.set(p[3]+Math.sin(b*.7)*.04,p[4]+Math.cos(b*.6)*.07,p[5]);h.scale.setScalar(p[6])});
+  const u=(t*.045+cur*.22+.06)%1;ring.position.copy(curve.getPointAt(u,v));ring.quaternion.setFromUnitVectors(Z,curve.getTangentAt(u,tan));
+  stage.rotation.set(sy*.12,sx*.22,0);
+};
+let last=0,t=0;
+const frame=now=>{
+  requestAnimationFrame(frame);
+  const dt=Math.min(.12,(now-last)/1000);last=now;
+  const m=document.getElementById('work').getBoundingClientRect();
+  if(on&&m.top<=0&&m.bottom>=innerHeight)return; // المعرض مغطي المشهد
+  if(!still)t+=dt;
+  const k=still?1:1-Math.exp(-dt*6);cur+=(target()-cur)*k;sx+=(mx-sx)*k*.6;sy+=(my-sy)*k*.6;
+  pose(t);R.render(scene,cam);
+  if(!on){on=true;cv.classList.add('on')}
+};
+if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});
+new ResizeObserver(size).observe(document.body);addEventListener('resize',size);
+size();cur=target();requestAnimationFrame(frame);

@@ -1,4 +1,4 @@
-// سطر لكل عمل. cat: v فيديو AI، m موشن جرافيك، s موقع، a حملة. القسم الفاضي ما بظهر.
+// سطر لكل عمل. cat: v فيديو AI، m موشن جرافيك، d تصميم (صورة بس)، s موقع، a حملة. القسم الفاضي ما بظهر.
 // الفيديو: media/<id>.mp4 ، الصورة: media/<id>.jpg ، معاينة صامتة: media/p/<id>.mp4
 // موقع: {cat:'s', id:'y', title:'...', kind:'...', url:'https://...'}  (بحتاج media/y.jpg بس)
 window.WORKS = [
@@ -18,5 +18,19 @@ window.WORKS = [
  {cat:'v',id:'happygate',title:'Happy Gate',kind:'سياحة وسفر'},
  {cat:'v',id:'asima',title:'مطعم وكافيه العاصمة',kind:'مطاعم'},
  {cat:'m',id:'m-almond',title:'Almond',kind:'مستلزمات كيك وكافيهات'},
- {cat:'v',id:'istanbul',title:'رحلة إسطنبول',kind:'عروض سياحية'}
+ {cat:'v',id:'istanbul',title:'رحلة إسطنبول',kind:'عروض سياحية'},
+ {cat:'d',id:'d-european',title:'European Clinic',kind:'عيادات أسنان'},
+ {cat:'d',id:'d-hseba',title:'حلويات حسيبا',kind:'حلويات'},
+ {cat:'d',id:'d-majd1',title:'Majd Gym',kind:'نادي رياضي'},
+ {cat:'d',id:'d-rosemary',title:'Rosemary Salon',kind:'صالون تجميل'},
+ {cat:'d',id:'d-global1',title:'Global Connect Travel',kind:'سياحة وسفر'},
+ {cat:'d',id:'d-lavera',title:'Lavera Jumpo',kind:'بسكويت'},
+ {cat:'d',id:'d-glow',title:'Glow with Rasha',kind:'عناية بالبشرة والشعر'},
+ {cat:'d',id:'d-aura',title:'Aura Studio',kind:'تصوير ومونتاج'},
+ {cat:'d',id:'d-qashou',title:'قشوع',kind:'مواد غذائية'},
+ {cat:'d',id:'d-kabul',title:'Kabul Dental',kind:'عيادة أسنان وتجميل'},
+ {cat:'d',id:'d-alwaad',title:'Alwaad Tours',kind:'سياحة وسفر'},
+ {cat:'d',id:'d-majd2',title:'Majd Gym',kind:'نادي رياضي'},
+ {cat:'d',id:'d-whitelily',title:'White Lily',kind:'عناية بالبشرة'},
+ {cat:'d',id:'d-global2',title:'Global Connect Travel',kind:'سياحة وسفر'}
 ];

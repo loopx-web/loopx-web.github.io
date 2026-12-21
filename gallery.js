@@ -1,13 +1,13 @@
 {
 const works=window.WORKS||[];
-const cats={v:'فيديوهات AI',m:'موشن جرافيك',s:'مواقع ومتاجر',a:'حملات إعلانية'};
+const cats={v:'فيديوهات AI',m:'موشن جرافيك',d:'تصاميم سوشال ميديا',s:'مواقع ومتاجر',a:'حملات إعلانية'};
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const play='<span class="play"><svg viewBox="0 0 20 20"><path d="m5 2 13 8-13 8Z" fill="#1b1400"/></svg></span>';
 let cat='',list=[],at=0,grid=false,seen=false,timer;
 const film=w=>w.cat==='v'||w.cat==='m';
 const rail=$('rail');
-const card=(w,i)=>`<button class="card" data-i="${i}"><span class="pic"><img src="media/${esc(w.id)}.jpg" alt="" loading="lazy" width="540" height="960">${film(w)?play:''}</span><strong><bdi>${esc(w.title)}</bdi></strong><span class="k">${esc(w.kind)}</span></button>`;
+const card=(w,i)=>`<button class="card ${w.cat}" data-i="${i}"><span class="pic"><img src="media/${esc(w.id)}.jpg" alt="" loading="lazy">${film(w)?play:''}</span><strong><bdi>${esc(w.title)}</bdi></strong><span class="k">${esc(w.kind)}</span></button>`;
 // معاينة صامتة للعمل اللي بالنص
 const peek=c=>{
   rail.querySelectorAll('video').forEach(v=>v.closest('.card')!==c&&v.remove());
@@ -36,7 +36,7 @@ const draw=()=>{
 };
 const open=i=>{
   at=(i+list.length)%list.length;const w=list[at],f=film(w);peek(null);
-  $('box').className=f?'tall':'';
+  $('box').className=f||w.cat==='d'?'tall':'';
   $('show').innerHTML=f?`<video src="media/${esc(w.id)}.mp4" poster="media/${esc(w.id)}.jpg" controls playsinline autoplay></video>`:`<img src="media/${esc(w.id)}.jpg" alt="${esc(w.title)}">`;
   $('bt').textContent=w.title;$('bk').textContent=cats[w.cat]+'، '+w.kind;
   $('acts').innerHTML=(w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:'')+(list.length>1?'<button data-go="-1">السابق</button><button data-go="1">التالي</button>':'')+'<button data-x>إغلاق</button>';

@@ -39,7 +39,7 @@ const open=i=>{
   $('box').className=f||w.cat==='d'||w.cat==='s'?'tall':'';
   $('show').innerHTML=f?`<video src="media/${esc(w.id)}.mp4" poster="media/${esc(w.id)}.jpg" controls playsinline autoplay></video>`:`<img src="media/${esc(w.id)}.jpg" alt="${esc(w.title)}">`;
   $('bt').textContent=w.title;$('bk').textContent=cats[w.cat]+'، '+w.kind;
-  $('acts').innerHTML=(w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:'')+(list.length>1?'<button data-go="-1">السابق</button><button data-go="1">التالي</button>':'')+'<button data-x>إغلاق</button>';
+  $('acts').innerHTML=(w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:'')+`<a class="btn${w.url?' alt':''}" href="https://wa.me/970592681544?text=${encodeURIComponent('مرحبا LoopX، عجبني عمل "'+w.title+'" وبدي إشي مشابه')}" target="_blank" rel="noopener">بدي زي هيك</a>`+(list.length>1?'<button data-go="-1">السابق</button><button data-go="1">التالي</button>':'')+'<button data-x>إغلاق</button>';
   if(!$('box').open)$('box').showModal();
 };
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;settle()},{threshold:.4}).observe(rail);

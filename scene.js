@@ -36,12 +36,15 @@ const loop=group(mesh(tube,gloss('#ffffff',{vertexColors:true,roughness:.18})),r
 
 // هاتف الفيديو
 const phone=group(mesh(box(1.72,3.5,.2,.1),M.metal),mesh(box(1.66,3.44,.22,.11),M.dark));
-{const s=screen(1.54,3.3,.17,(x,w,h)=>{
+{const mask=screen(1.54,3.3,.17,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h)}).material.map;const s=screen(1.54,3.3,.17,(x,w,h)=>{
   const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b2f8f');g.addColorStop(.45,'#ff9d3c');g.addColorStop(.6,'#ffd36b');x.fillStyle=g;x.fillRect(0,0,w,h);
   disc(x,'#fff3cf',w*.62,h*.42,w*.17);
   [['#e2801c',.55,.1],['#a84a1b',.66,-.09],['#3d1d3a',.78,.07]].forEach(([c,y,b])=>{x.fillStyle=c;x.beginPath();x.moveTo(0,h*(y+b*.4));x.bezierCurveTo(w*.35,h*(y-b),w*.6,h*(y+b),w,h*(y-b*.5));x.lineTo(w,h);x.lineTo(0,h);x.fill()});
   rr(x,'#fff',w*.08,h*.93,w*.84,h*.011,4);rr(x,'#ffc62e',w*.08,h*.93,w*.38,h*.011,4);disc(x,'#ffc62e',w*.46,h*.9355,w*.03);rr(x,'#0a1433',w*.34,h*.02,w*.32,h*.026,20)});
 s.position.z=.116;phone.add(s);
+const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='auto';v.src='media/reel.mp4';
+v.addEventListener('playing',()=>{const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;s.material.alphaMap=mask;s.material.map=t;s.material.needsUpdate=true;pb.visible=false},{once:true});
+if(!still)v.play().catch(()=>{});
 const tri=new T.Shape();tri.moveTo(-.13,.2);tri.lineTo(.22,0);tri.lineTo(-.13,-.2);
 const pb=group(mesh(new T.CylinderGeometry(.44,.44,.13,56),M.white,[0,0,0],[Math.PI/2,0,0]),mesh(new T.ExtrudeGeometry(tri,{depth:.06,bevelSize:.03,bevelThickness:.03,bevelSegments:4}),M.blue,[0,0,.06]));
 pb.position.set(0,-.05,.42);phone.add(pb)}
@@ -69,39 +72,33 @@ parts.rotation.z=-Math.PI/2+.25;const grip=mesh(box(.42,1.25,.42,.18),M.blue,[-.
 const wave=(r,x)=>mesh(new T.TorusGeometry(r,.075,16,48,1.3),M.sky,[x,.36,0],[0,0,-.4]);
 horn.add(parts,grip,wave(1.15,1),wave(1.65,1.05));horn.children.forEach(o=>o.position.x-=.35)}
 
-// صور الأماكن المؤقتة من نفس المجسمات
-const things={v:[phone,[.08,-.5,.08],8.6,0],s:[lap,[.28,.55,0],10.2,0],a:[horn,[.1,-.45,.1],10.4,0]};
-{const art={};R.setPixelRatio(1);R.setSize(560,700,false);const c=new T.PerspectiveCamera(32,.8,.1,60);
-for(const k in things){const [o,r,z]=things[k];scene.add(o);o.rotation.set(...r);c.position.z=z;R.render(scene,c);art[k]=cv.toDataURL('image/png');scene.remove(o)}
-window.setArt?.(art)}
-
 // مواضع كل مجسم بكل قسم: [x,y,z, rx,ry,rz, حجم]
-const K=[
- [loop,[[0,.1,0,.05,.35,-.08,1],[-.3,.3,-4,.3,1,.3,.95],[.3,.2,-4,-.2,2.2,-.3,.95],[0,.3,-4,.3,3.4,.25,.95],[0,0,-3,0,5,0,.9],[0,.1,0,.1,6.6,-.1,1]]],
- [phone,[[-1.75,-1.4,2.3,.1,.45,.16,.5],[0,0,1.2,.05,.5,.08,1.12],[-10,8,-2,.5,2,.5,.5],[-11,8,-3,0,3,0,.4],[-11,8,-3,0,3,0,.4],[-1.75,-1.45,2.3,.1,6.8,.2,.42]]],
- [lap,[[2,-1.45,2,.25,-.5,.03,.46],[3,-9,-2,.6,-2,.3,.4],[0,.15,.6,.3,.5,0,1.08],[4,10,-3,.5,2,0,.4],[4,10,-3,.5,2,0,.4],[2,-1.5,2,.25,5.8,0,.4]]],
- [horn,[[-1.75,1.75,2.2,.1,-.4,.2,.42],[-11,-8,-3,0,-2,0,.4],[-11,-8,-3,0,-1.6,0,.4],[0,0,1,.1,-.4,.05,1.08],[4,-10,-3,0,1,0,.4],[-1.75,1.75,2.2,.1,-.4,.2,.38]]]
+const K=[ // الأقسام: البداية، الأعمال، فيديو، مواقع، حملات، تواصل
+ [loop,[[0,0,-.6,.05,.12,0,1.12],[0,0,-1,.1,.5,0,1.12],[0,.1,-2.6,.1,.5,.06,1.1],[0,.2,-2.8,-.1,-.45,-.06,1.1],[0,.1,-2.8,.1,.4,.06,1.1],[0,0,-.6,.05,-.12,0,1.12]]],
+ [phone,[[0,-.1,1.9,0,-.12,0,.9],[0,-.1,1.9,0,-.4,0,.9],[0,0,1.2,.03,.32,.03,1.18],[-11,0,-3,0,2,0,.5],[-11,0,-3,0,2,0,.5],[0,-.1,1.9,0,.12,0,.9]]],
+ [lap,[[2.75,-.95,1.5,.2,-.42,0,.5],[2.9,-1,1.5,.2,-.8,0,.5],[11,-.5,-2,.3,-2,0,.4],[0,.05,.8,.3,.38,0,1.08],[11,-.5,-2,.3,-2,0,.4],[2.75,-.95,1.5,.2,-.42,0,.5]]],
+ [horn,[[-2.75,-.95,1.5,.1,.35,.1,.5],[-2.9,-1,1.5,.1,0,.1,.5],[-11,-.5,-3,0,-1,0,.4],[-11,-.5,-3,0,-1,0,.4],[0,0,1,.1,-.35,.05,1.1],[-2.75,-.95,1.5,.1,.35,.1,.5]]]
 ];
 const stage=new T.Group();scene.add(stage);
 const holds=K.map(([o])=>{o.rotation.set(0,0,0);const h=group(o);stage.add(h);return h});
 const secs=[...document.querySelectorAll('.scene'),document.getElementById('work')].sort((a,b)=>a.offsetTop-b.offsetTop);
-let mids=[],narrow=false,cur=0,mx=0,my=0,sx=0,sy=0,on=false,W=0;
+let mids=[],narrow=false,cur=0,mx=0,my=0,sx=0,sy=0,on=false,VH=1,low=0,big=1,small=1;
 const target=()=>{const y=scrollY+innerHeight/2;if(y<=mids[0])return 0;for(let i=1;i<mids.length;i++)if(y<mids[i]){let f=(y-mids[i-1])/(mids[i]-mids[i-1]);f=T.MathUtils.smoothstep(f,.18,.82);return i-1+f}return mids.length-1};
 const size=()=>{
   mids=secs.map(s=>s.offsetTop+s.offsetHeight/2);
-  const w=cv.clientWidth,h=cv.clientHeight;W=w;narrow=w<=760;
+  const w=cv.clientWidth,h=cv.clientHeight;narrow=w<=760;
   R.setPixelRatio(Math.min(devicePixelRatio,narrow?1.75:2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   const vh=2*cam.position.z*Math.tan(cam.fov*Math.PI/360),vw=vh*cam.aspect;
-  if(narrow){stage.scale.setScalar(Math.min(vw/7,vh*.46/4.6));stage.position.set(0,vh*.17,0)}
-  else{stage.scale.setScalar(Math.min(vw*.5/6.9,vh*.8/4.9));stage.position.set(-Math.min(vw*.23,4),0,0)}
+  VH=vh;{const A=vh*Math.max(.34,1-(document.querySelector(".hero .cta").getBoundingClientRect().bottom+scrollY+14)/h);low=-vh/2+A*.5;big=Math.min(vw*.96/8.1,A/4.7)}small=Math.min(vw*.96/6.4,vh*.52/4.3);
 };
 const v=new T.Vector3(),tan=new T.Vector3(),Z=new T.Vector3(0,0,1);
 const pose=t=>{
   const a=Math.min(Math.floor(cur),K[0][1].length-2),f=cur-a;
   K.forEach(([o,k],i)=>{const p=k[a].map((n,j)=>n+(k[a+1][j]-n)*f),h=holds[i],b=t*.9+i*1.7;
-    if(narrow&&p[1]<-1.5){p[0]+=Math.sign(p[0])*(-1.5-p[1])*1.6;p[1]=-1.5} // على الموبايل يطلع من الجنب مش من فوق النص
     h.position.set(p[0],p[1]+Math.sin(b)*.07,p[2]);h.rotation.set(p[3]+Math.sin(b*.7)*.04,p[4]+Math.cos(b*.6)*.07,p[5]);h.scale.setScalar(p[6])});
   const u=(t*.045+cur*.22+.06)%1;ring.position.copy(curve.getPointAt(u,v));ring.quaternion.setFromUnitVectors(Z,curve.getTangentAt(u,tan));
+  const lo=T.MathUtils.smoothstep(cur,1,2),end=T.MathUtils.smoothstep(cur,4,5);
+  stage.scale.setScalar(T.MathUtils.lerp(T.MathUtils.lerp(big,small,lo),small*.86,end));stage.position.y=T.MathUtils.lerp(low,VH*.16,lo);
   stage.rotation.set(sy*.12,sx*.22,0);
 };
 let last=0,t=0;

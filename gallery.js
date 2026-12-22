@@ -5,6 +5,9 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const play='<span class="play"><svg viewBox="0 0 20 20"><path d="m5 2 13 8-13 8Z" fill="#1b1400"/></svg></span>';
 let cat='',list=[],at=0,grid=false,seen=false,timer;
+const box=$('box'),old=!box.showModal; // متصفحات بدون dialog
+if(old){box.showModal=()=>box.setAttribute('open','');box.close=()=>{box.removeAttribute('open');box.onclose()}}
+const shown=()=>box.hasAttribute('open');
 const film=w=>w.cat==='v'||w.cat==='m';
 const rail=$('rail');
 const card=(w,i)=>`<button class="card ${w.cat}" data-i="${i}"><span class="pic"><img src="media/${esc(w.id)}.jpg" alt="" loading="lazy">${film(w)?play:''}</span><strong><bdi>${esc(w.title)}</bdi></strong><span class="k">${esc(w.kind)}</span></button>`;
@@ -15,12 +18,12 @@ const peek=c=>{
   const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=`media/p/${list[c.dataset.i].id}.mp4`;v.style.opacity=0;v.onplaying=()=>v.style.opacity=1;
   c.querySelector('img').after(v);v.play().catch(()=>v.remove());
 };
-const settle=()=>{clearTimeout(timer);timer=setTimeout(()=>peek(seen&&!grid&&!$('box').open?rail.children[near()]:null),350)};
+const settle=()=>{clearTimeout(timer);timer=setTimeout(()=>peek(seen&&!grid&&!shown()?rail.children[near()]:null),350)};
 const tilt=()=>{
   if(grid){for(const c of rail.children)c.style.transform='';return}
-  const mid=rail.getBoundingClientRect().left+rail.clientWidth/2,box=rail.getBoundingClientRect().left;
+  const left=rail.getBoundingClientRect().left,mid=left+rail.clientWidth/2;
   for(const c of rail.children){
-    const x=box+c.offsetLeft-rail.offsetLeft-rail.scrollLeft+c.offsetWidth/2,d=Math.max(-2.5,Math.min(2.5,(x-mid)/c.offsetWidth)),a=Math.abs(d);
+    const x=left+c.offsetLeft-rail.offsetLeft-rail.scrollLeft+c.offsetWidth/2,d=Math.max(-2.5,Math.min(2.5,(x-mid)/c.offsetWidth)),a=Math.abs(d);
     c.style.transform=`perspective(1100px) translateX(${-d*a*14}px) translateZ(${-a*110}px) rotateY(${-Math.max(-1.3,Math.min(1.3,d))*32}deg)`;
   }
 };
@@ -40,18 +43,22 @@ const open=i=>{
   $('show').innerHTML=f?`<video src="media/${esc(w.id)}.mp4" poster="media/${esc(w.id)}.jpg" controls playsinline autoplay></video>`:`<img src="media/${esc(w.id)}.jpg" alt="${esc(w.title)}">`;
   $('bt').textContent=w.title;$('bk').textContent=cats[w.cat]+'، '+w.kind;
   $('acts').innerHTML=(w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:'')+`<a class="btn${w.url?' alt':''}" href="https://wa.me/970592681544?text=${encodeURIComponent('مرحبا LoopX، عجبني عمل "'+w.title+'" وبدي إشي مشابه')}" target="_blank" rel="noopener">بدي زي هيك</a>`+(list.length>1?'<button data-go="-1">السابق</button><button data-go="1">التالي</button>':'')+'<button data-x>إغلاق</button>';
-  if(!$('box').open)$('box').showModal();
+  if(!shown()){box.showModal();document.documentElement.classList.add('lock');history.pushState({work:1},'')}
 };
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;settle()},{threshold:.4}).observe(rail);
 $('all').onclick=()=>{grid=!grid;draw()};
 rail.addEventListener('scroll',()=>{tilt();settle()},{passive:true});addEventListener('resize',tilt);
 $('prev').onclick=()=>go(near()-1);$('next').onclick=()=>go(near()+1);
 rail.onkeydown=e=>{if(!grid&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();go(near()+(e.key==='ArrowLeft'?1:-1))}};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw();$('tabs').querySelector('[aria-pressed=true]').focus()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 document.querySelectorAll('.more').forEach(a=>a.addEventListener('click',()=>{cat=a.dataset.c;draw()}));
 rail.onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
 $('box').onclick=e=>{const b=e.target.closest('button');if(e.target===$('box')||b&&'x' in b.dataset)$('box').close();else if(b)open(at+ +b.dataset.go)};
-$('box').onclose=()=>{$('show').innerHTML='';settle()};
+box.onclose=()=>{$('show').innerHTML='';document.documentElement.classList.remove('lock');if(history.state?.work)history.back();settle()};
+addEventListener('popstate',()=>shown()&&box.close()); // زر الرجوع بالجوال بسكّر العمل
+if(history.state?.work)history.replaceState(null,'');
+{let x0=0,y0=0;const s=$('show');s.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+s.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(e.target.tagName==='IMG'&&Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))open(at+(dx>0?1:-1))},{passive:true})}
 // شريط أسماء العملاء
 {const n=[...new Set(works.map(w=>w.title))].map(t=>`<li><bdi>${esc(t)}</bdi></li>`).join('');$('names').innerHTML=`<ul>${n}</ul><ul aria-hidden="true">${n}</ul>`}
 // الهيدر وزر الواتساب حسب مكان الصفحة

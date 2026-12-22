@@ -3,7 +3,8 @@
 :root{color-scheme:dark;--navy:#041034;--sun:#ffc62e;--soft:#c5d5f7;--field:#12296a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--navy)}
-body{margin:0;color:#fff;font:400 17px/1.8 Alexandria,Tahoma,sans-serif;overflow-x:clip;background:radial-gradient(90% 80% at 50% 58%,#0d3591 0,#071c55 45%,var(--navy) 80%) fixed}
+body{margin:0;color:#fff;font:400 17px/1.8 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;z-index:-1;inset:0;background:radial-gradient(90% 80% at 50% 58%,#0d3591 0,#071c55 45%,var(--navy) 80%)}
 h1,h2,p{margin:0}
 h1,h2{font-weight:700;line-height:1.3;text-wrap:balance}
 h1{font-size:clamp(36px,5vw,64px)}
@@ -104,6 +105,29 @@ main{background:linear-gradient(#020920,#030d2e);padding-top:0}
 .pic{box-shadow:0 18px 40px #0007}
 @media(max-width:760px){h1{font-size:clamp(38px,11vw,48px)}.hero .txt{padding-top:92px}.hero .btn{padding-inline:20px;font-size:16px}
 #names{margin-bottom:48px}#names li{padding:15px 20px;font-size:16px}#names li::after{margin-left:40px;margin-right:-20px}
-.tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
+.tabs{gap:8px;margin-top:4px}.tabs button{min-height:44px;padding:4px 13px;font-size:14.5px}.tabs small{font-size:13px;margin-inline-start:6px}
 footer .wrap{font-size:14px;gap:4px 16px}}
 @media(prefers-reduced-motion:reduce){#names{overflow-x:auto}#names ul{animation:none}#names ul+ul{display:none}}
+
+/* الجوال */
+.lock,.lock body{overflow:hidden}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:760px){
+.scene.low{min-height:max(100svh,600px)}
+.cta,.hero .cta{gap:10px}.cta .btn,.hero .btn{padding-inline:clamp(12px,4.6vw,24px);font-size:clamp(14.5px,4.1vw,16px)}
+.cta .btn svg{width:22px;margin-inline-end:8px}
+.still{bottom:3svh}
+dialog.tall{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0}
+.tall[open]{grid-template:auto minmax(0,1fr) auto auto/repeat(6,minmax(0,1fr));gap:10px 8px;overflow:hidden;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.tall .info,.tall .acts{display:contents}
+.tall .info>div:first-child{grid-area:1/1/2/5;align-self:center;line-height:1.5}.tall .info strong{font-size:18px}#bk{font-size:14px}
+.tall .acts [data-x]{grid-area:1/5/2/7;align-self:center;min-height:46px;padding:4px;background:#fff;color:#061640;font-weight:600}
+.tall #show{grid-area:2/1/3/-1;margin-inline:-12px;overflow:hidden}
+.tall #show img,.tall #show video{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain}
+.tall .acts .btn{grid-row:3;grid-column:span 3;padding-inline:8px}.tall .acts .btn:only-of-type{grid-column:1/-1}
+.tall .acts [data-go]{grid-row:4;grid-column:span 3;min-height:48px;padding:4px}}
+@media(max-width:360px){.tabs button{padding-inline:10px;font-size:13.5px}}
+/* جوالات أقدم */
+@supports not (height:1svh){.scene,.scene.low,.hero{min-height:max(100vh,600px)}.hero .txt{padding-top:100px}#rail{--w:min(310px,64vw,33vh)}.low .txt{padding-bottom:5vh}.still{bottom:3vh;max-height:46vh}.low .still{top:9vh}dialog{max-height:94vh}}
+@supports not (overflow:clip){html,body{overflow-x:hidden}main{overflow:hidden}}
+dialog:not([open]){display:none}dialog[open]{z-index:9}

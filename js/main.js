@@ -57,7 +57,7 @@ if(!still)G.timeline({scrollTrigger:{trigger:'#top',start:'top top',end:'bottom 
 ST.create({trigger:'#reel',start:'top 70%',end:'bottom 30%',onToggle:s=>s.isActive&&!still?play(v):stop(v)});
 if(!still){const m=narrow();G.timeline({scrollTrigger:{trigger:'#reel',start:'top 60%',end:'bottom bottom',scrub:true}})
   .fromTo('#reel .frame',{clipPath:m?'inset(25% 22% 31% 22% round 18px)':'inset(24% 37% 24% 37% round 18px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',duration:1})
-  .to('.say span:first-child',m?{y:()=>-innerHeight*.32,duration:.6,ease:'power1.in'}:{x:()=>innerWidth*.42,duration:.62,ease:'power1.in'},.2).to('.say span:last-child',m?{y:()=>innerHeight*.32,duration:.6,ease:'power1.in'}:{x:()=>-innerWidth*.42,duration:.62,ease:'power1.in'},.2).to({},{duration:.35})}
+  .to('.say span:first-child',m?{y:()=>-innerHeight*.32,duration:.6,ease:'power1.in'}:{x:()=>innerWidth*.42,duration:.62,ease:'power1.in'},.04).to('.say span:last-child',m?{y:()=>innerHeight*.32,duration:.6,ease:'power1.in'}:{x:()=>-innerWidth*.42,duration:.62,ease:'power1.in'},.04).to({},{duration:.35})}
 else $('.say').hidden=true}
 
 /* ---------- المشاريع المختارة ---------- */

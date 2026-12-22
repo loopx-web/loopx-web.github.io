@@ -131,3 +131,11 @@ dialog.tall{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100
 @supports not (height:1svh){.scene,.scene.low,.hero{min-height:max(100vh,600px)}.hero .txt{padding-top:100px}#rail{--w:min(310px,64vw,33vh)}.low .txt{padding-bottom:5vh}.still{bottom:3vh;max-height:46vh}.low .still{top:9vh}dialog{max-height:94vh}}
 @supports not (overflow:clip){html,body{overflow-x:hidden}main{overflow:hidden}}
 dialog:not([open]){display:none}dialog[open]{z-index:9}
+
+/* خدمة التصاميم */
+#designs{margin-top:88px;padding-top:72px;border-top:1px solid #ffffff17}
+#dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;max-width:1160px;margin-block:36px}
+#dgrid .card{width:100%;will-change:auto;transition:transform .25s}#dgrid .card:hover{transform:translateY(-6px)}
+#dgrid:not(.full) .card:nth-child(n+9){display:none}
+#designs button.btn{border:0}[hidden]{display:none!important}
+@media(max-width:760px){#designs{margin-top:56px;padding-top:48px}#dgrid{grid-template-columns:1fr 1fr;gap:20px 12px;margin-block:26px}#dgrid:not(.full) .card:nth-child(n+7){display:none}}

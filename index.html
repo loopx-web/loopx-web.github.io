@@ -8,13 +8,13 @@
 <meta property="og:title" content="أعمال LoopX"><meta property="og:description" content="فيديوهات AI، مواقع ومتاجر، وحملات إعلانية."><meta name="theme-color" content="#041034">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23061640'/%3E%3Cpath d='M60 62C46 40 20 38 20 62s26 22 40 0 40-24 40 0-26 22-40 0Z' fill='none' stroke='%234fb0ff' stroke-width='13'/%3E%3Ccircle cx='97' cy='34' r='7' fill='%23ffc62e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="LoopX"><svg viewBox="0 0 120 64" fill="none" aria-hidden="true"><path d="M60 34C44 10 12 8 12 34s32 24 48 0 48-26 48 0-32 24-48 0Z" stroke="#4fb0ff" stroke-width="14"/><circle cx="106" cy="8" r="7" fill="#ffc62e"/></svg><span>Loop<b>X</b></span></a>
-  <nav aria-label="أقسام الصفحة"><a href="#work">الأعمال</a></nav>
+  <nav aria-label="أقسام الصفحة"><a href="#work">الأعمال</a><a href="#designs">التصاميم</a></nav>
   <a class="mini" href="#talk">تواصل معنا</a>
 </div></header>
 
@@ -29,6 +29,9 @@
   <div class="wrap top"><h2>أعمال نفّذناها لعملائنا</h2><p>اكبس على أي عمل لتشوفه كامل.</p><div class="tabs" id="tabs" role="group" aria-label="نوع العمل"></div></div>
   <div id="rail" tabindex="0" role="region" aria-label="الأعمال"></div>
   <div class="arrows"><button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button id="all" aria-pressed="false">عرض الكل</button><button id="next" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
+  <section id="designs"><div class="wrap top"><h2>خدمة التصاميم</h2><p>بنصمّم بوستات وإعلانات سوشال ميديا بهوية مشروعك. هاي نماذج من شغلنا.</p></div>
+  <div class="wrap" id="dgrid"></div>
+  <div class="cta"><a class="btn" href="https://wa.me/970592681544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20LoopX%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85" target="_blank" rel="noopener">اطلب تصميم</a><button class="btn alt" id="dall">كل التصاميم</button></div></section>
 </main>
 
 <section class="scene low" id="talk"><img class="still" src="media/3d/talk.webp" alt="" loading="lazy"><div class="wrap"><div class="txt">
@@ -40,8 +43,8 @@
 
 <a id="wa" href="https://wa.me/970592681544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20LoopX%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2Zm0 18.1a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .8.8-2.950-.2-.3A8.150 8.150 0 1 1 12 20.100Zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.13-.16.240-.63.8-.78.960-.140.160-.29.180-.53.060-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.140-.25-.02-.38.110-.5l.37-.43c.120-.14.160-.25.250-.41.080-.16.040-.31-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.060-.65.310-.22.240-.86.840-.86 2.050s.88 2.380 1 2.540c.120.160 1.730 2.640 4.190 3.700.59.250 1.040.4 1.400.52.590.180 1.120.160 1.540.100.470-.07 1.460-.6 1.660-1.170.21-.58.210-1.070.140-1.170-.06-.110-.22-.170-.46-.290Z"/></svg></a>
 <dialog id="box" aria-labelledby="bt"><div id="show"></div><div class="info"><div><strong id="bt"></strong><span id="bk"></span></div><div class="acts" id="acts"></div></div></dialog>
-<script src="works.js?v=9"></script>
-<script src="gallery.js?v=9"></script>
-<script type="module" src="scene.js?v=9"></script>
+<script src="works.js?v=10"></script>
+<script src="gallery.js?v=10"></script>
+<script type="module" src="scene.js?v=10"></script>
 </body>
 </html>

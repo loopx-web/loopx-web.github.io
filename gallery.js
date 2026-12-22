@@ -37,12 +37,13 @@ const draw=()=>{
   rail.innerHTML=list.map(card).join('');
   if(!grid)go(Math.min(2,list.length-1),false);tilt();settle();
 };
-const open=i=>{
-  at=(i+list.length)%list.length;const w=list[at],f=film(w);peek(null);
+let view=[];
+const open=(i,from=view)=>{view=from;
+  at=(i+view.length)%view.length;const w=view[at],f=film(w);peek(null);
   $('box').className=f||w.cat==='d'||w.cat==='s'?'tall':'';
   $('show').innerHTML=f?`<video src="media/${esc(w.id)}.mp4" poster="media/${esc(w.id)}.jpg" controls playsinline autoplay></video>`:`<img src="media/${esc(w.id)}.jpg" alt="${esc(w.title)}">`;
   $('bt').textContent=w.title;$('bk').textContent=cats[w.cat]+'، '+w.kind;
-  $('acts').innerHTML=(w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:'')+`<a class="btn${w.url?' alt':''}" href="https://wa.me/970592681544?text=${encodeURIComponent('مرحبا LoopX، عجبني عمل "'+w.title+'" وبدي إشي مشابه')}" target="_blank" rel="noopener">بدي زي هيك</a>`+(list.length>1?'<button data-go="-1">السابق</button><button data-go="1">التالي</button>':'')+'<button data-x>إغلاق</button>';
+  $('acts').innerHTML=(w.url?`<a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">افتح الموقع</a>`:'')+`<a class="btn${w.url?' alt':''}" href="https://wa.me/970592681544?text=${encodeURIComponent('مرحبا LoopX، عجبني عمل "'+w.title+'" وبدي إشي مشابه')}" target="_blank" rel="noopener">بدي زي هيك</a>`+(view.length>1?'<button data-go="-1">السابق</button><button data-go="1">التالي</button>':'')+'<button data-x>إغلاق</button>';
   if(!shown()){box.showModal();document.documentElement.classList.add('lock');history.pushState({work:1},'')}
 };
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;settle()},{threshold:.4}).observe(rail);
@@ -52,7 +53,11 @@ $('prev').onclick=()=>go(near()-1);$('next').onclick=()=>go(near()+1);
 rail.onkeydown=e=>{if(!grid&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();go(near()+(e.key==='ArrowLeft'?1:-1))}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;draw();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 document.querySelectorAll('.more').forEach(a=>a.addEventListener('click',()=>{cat=a.dataset.c;draw()}));
-rail.onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
+rail.onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i,list)};
+// قسم خدمة التصاميم
+{const ds=works.filter(w=>w.cat==='d'),g=$('dgrid');g.innerHTML=ds.map(card).join('');
+$('dall').textContent=`كل التصاميم (${ds.length})`;$('dall').onclick=()=>{g.classList.add('full');$('dall').hidden=true};
+g.onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i,ds)}}
 $('box').onclick=e=>{const b=e.target.closest('button');if(e.target===$('box')||b&&'x' in b.dataset)$('box').close();else if(b)open(at+ +b.dataset.go)};
 box.onclose=()=>{$('show').innerHTML='';document.documentElement.classList.remove('lock');if(history.state?.work)history.back();settle()};
 addEventListener('popstate',()=>shown()&&box.close()); // زر الرجوع بالجوال بسكّر العمل

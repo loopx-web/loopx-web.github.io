@@ -96,18 +96,18 @@ h1{font-weight:800}h2{font-weight:800}
 header{position:fixed;transition:background .25s}.down header{background:#041034e6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 #ffffff14}
 header .wrap{padding-block:14px}html{scroll-padding-top:60px}
 main{background:linear-gradient(#020920,#030d2e);padding-top:0}
-#names{display:flex;overflow:hidden;direction:ltr;border-block:1px solid #ffffff17;margin-bottom:72px;background:#061848}
-#names ul{flex:none;display:flex;margin:0;padding:0;list-style:none;animation:run 60s linear infinite}
-#names li{padding:20px 30px;font-size:19px;font-weight:600;white-space:nowrap;color:#dce7ff;display:flex;align-items:center}#names li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);margin-left:60px;margin-right:-30px}
+#offers{display:flex;overflow:hidden;direction:ltr;border-block:1px solid #ffffff17;margin-bottom:72px;background:#061848}
+#offers ul{flex:none;display:flex;margin:0;padding:0;list-style:none;animation:run 60s linear infinite}
+#offers li{padding:20px 30px;font-size:19px;font-weight:600;white-space:nowrap;color:#dce7ff;display:flex;align-items:center}#offers li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);margin-left:60px;margin-right:-30px}
 @keyframes run{to{transform:translateX(-100%)}}
 #wa{opacity:0;visibility:hidden;transform:scale(.7);transition:.25s}.mid #wa{opacity:1;visibility:visible;transform:none}
 .scene.low{min-height:100svh}.low .txt{padding-bottom:5svh}
 .pic{box-shadow:0 18px 40px #0007}
 @media(max-width:760px){h1{font-size:clamp(38px,11vw,48px)}.hero .txt{padding-top:92px}.hero .btn{padding-inline:20px;font-size:16px}
-#names{margin-bottom:48px}#names li{padding:15px 20px;font-size:16px}#names li::after{margin-left:40px;margin-right:-20px}
+#offers{margin-bottom:48px}#offers li{padding:15px 20px;font-size:16px}#offers li::after{margin-left:40px;margin-right:-20px}
 .tabs{gap:8px;margin-top:4px}.tabs button{min-height:44px;padding:4px 13px;font-size:14.5px}.tabs small{font-size:13px;margin-inline-start:6px}
 footer .wrap{font-size:14px;gap:4px 16px}}
-@media(prefers-reduced-motion:reduce){#names{overflow-x:auto}#names ul{animation:none}#names ul+ul{display:none}}
+@media(prefers-reduced-motion:reduce){#offers{overflow-x:auto}#offers ul{animation:none}#offers ul+ul{display:none}}
 
 /* الجوال */
 .lock,.lock body{overflow:hidden}
@@ -139,3 +139,12 @@ dialog:not([open]){display:none}dialog[open]{z-index:9}
 #dgrid:not(.full) .card:nth-child(n+9){display:none}
 #designs button.btn{border:0}[hidden]{display:none!important}
 @media(max-width:760px){#designs{margin-top:56px;padding-top:48px}#dgrid{grid-template-columns:1fr 1fr;gap:20px 12px;margin-block:26px}#dgrid:not(.full) .card:nth-child(n+7){display:none}}
+
+/* شريط العروض */
+#offers{direction:rtl;background:var(--sun);border:0;color:#1b1400;text-decoration:none}#offers:hover{background:#ffd668}
+#offers ul{animation:offers 55s linear infinite}#offers:hover ul{animation-play-state:paused}
+#offers li{color:#1b1400}#offers li.hot{font-weight:800}
+#offers li::after{background:#0d3591;margin-inline:60px -30px}
+@keyframes offers{to{transform:translateX(100%)}}
+@media(max-width:760px){#offers li::after{margin-inline:40px -20px}#offers ul{animation-duration:45s}}
+@media(prefers-reduced-motion:reduce){#offers ul{animation:none}}

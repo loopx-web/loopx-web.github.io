@@ -64,8 +64,8 @@ addEventListener('popstate',()=>shown()&&box.close()); // زر الرجوع با
 if(history.state?.work)history.replaceState(null,'');
 {let x0=0,y0=0;const s=$('show');s.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 s.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(e.target.tagName==='IMG'&&Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))open(at+(dx>0?1:-1))},{passive:true})}
-// شريط أسماء العملاء
-{const n=[...new Set(works.map(w=>w.title))].map(t=>`<li><bdi>${esc(t)}</bdi></li>`).join('');$('names').innerHTML=`<ul>${n}</ul><ul aria-hidden="true">${n}</ul>`}
+// شريط عروض نهاية السنة
+{const n=['عروض نهاية سنة 2026 بلّشت','ودّع 2026 بإعلان ما بينتسى','ابدأ 2027 بهوية أقوى','عروض على الفيديوهات والتصاميم والمواقع','اكبس هون واسألنا عن عرضك'].map((t,i)=>`<li${i%2?'':' class="hot"'}>${t}</li>`).join('').repeat(2);$('offers').innerHTML=`<ul aria-hidden="true">${n}</ul>`.repeat(2)}
 // الهيدر وزر الواتساب حسب مكان الصفحة
 {const bar=()=>{const y=scrollY,t=$('talk').offsetTop-innerHeight*.45;document.body.classList.toggle('down',y>40);document.body.classList.toggle('mid',y>innerHeight*.6&&y<t)};addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);bar()}
 draw();

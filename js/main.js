@@ -127,7 +127,7 @@ ST.create({trigger:'.mo',start:'top 40%',end:'bottom 60%',onToggle:s=>{live=s.is
 ST.create({trigger:'.mo',start:'top top',end:'bottom bottom',onUpdate:s=>show(s.progress)})}
 
 /* ---------- خدمة: السوشيال، معرض أفقي ---------- */
-{const tr=$('#track');tr.insertAdjacentHTML('beforeend',WORKS.filter(w=>w.cat==='d').map(w=>`<button class="post" data-id="${w.id}" data-cur="افتح" aria-label="${esc(P[w.p].name)}"><img src="media/${w.id}.jpg" width="768" height="960" alt="تصميم ${esc(P[w.p].name)}" loading="lazy"></button>`).join(''));
+{const tr=$('#track');tr.insertAdjacentHTML('beforeend',WORKS.filter((w,i,a)=>w.cat==='d'&&a.findIndex(x=>x.cat==='d'&&x.p===w.p)===i).map(w=>`<button class="post" data-id="${w.id}" data-cur="افتح" aria-label="${esc(P[w.p].name)}"><img src="media/${w.id}.jpg" width="768" height="960" alt="تصميم ${esc(P[w.p].name)}" loading="lazy"></button>`).join(''));
 tr.onclick=e=>{const b=e.target.closest('.post');if(b)openCase(by(b.dataset.id).p,{id:b.dataset.id,rect:b.getBoundingClientRect()})};
 const so=$('.so'),dist=()=>tr.scrollWidth-innerWidth;
 if(!narrow()){const set=()=>so.style.height=`calc(var(--vh) + ${Math.max(0,dist())}px)`;set();addEventListener('resize',set);
@@ -169,7 +169,7 @@ const build=(p,id)=>{const q=P[p],mine=WORKS.filter(w=>w.p===p),w=by(id)||mine.f
   <div class="story"><div><h3>الفكرة</h3><p>${esc(q.idea)}</p></div><div><h3>التنفيذ</h3><p>${esc(q.craft)}</p></div></div>
   ${film(w)?`<div class="shots">${[1,2,3,4].map(i=>`<img src="media/x/${w.id}-${i}.jpg" width="480" height="854" alt="لقطة من فيديو ${esc(q.name)}" loading="lazy">`).join('')}</div>`:''}
   ${q.site?`<div class="live" style="${film(w)?'padding-top:12vh':''}"><div class="laptop"><div class="scr" tabindex="0" aria-label="صفحة ${esc(q.name)}، اسحب جواها" data-lenis-prevent><img src="media/w/${q.site}.jpg" alt="الصفحة الرئيسية لموقع ${esc(q.name)}" loading="lazy"></div><i></i></div><div class="mid"><a class="btn" href="${q.url}" target="_blank" rel="noopener"><span>افتح الموقع</span></a></div></div>`:''}
-  ${rest.length?`<div class="rel"><h3>من نفس المشروع</h3><div>${rest.map(x=>`<figure>${film(x)?`<video src="media/${x.id}.mp4" poster="media/${x.id}.jpg" controls playsinline preload="none"></video>`:`<img src="media/${x.id}.jpg" alt="${esc(q.name)}" loading="lazy">`}<figcaption>${CATS[x.cat]}</figcaption></figure>`).join('')}</div></div>`:''}
+  ${rest.length?`<div class="rel${rest.length>2?' many':''}"><h3>من نفس المشروع</h3><div>${rest.map(x=>`<figure>${film(x)?`<video src="media/${x.id}.mp4" poster="media/${x.id}.jpg" controls playsinline preload="none"></video>`:`<img src="media/${x.id}.jpg" alt="${esc(q.name)}" loading="lazy">`}<figcaption>${CATS[x.cat]}</figcaption></figure>`).join('')}</div></div>`:''}
   <div class="cta2"><span>بدك إشي بهالمستوى لمشروعك؟</span><a class="btn" href="${wa(`مرحبا LoopX، عجبني عمل "${q.name}" وبدي إشي مشابه`)}" target="_blank" rel="noopener"><span>احكي معنا على واتساب</span></a></div>
   <button class="next" data-next="${np}" style="--nb:${nq.bg};--ni:${nq.ink}"><small>المشروع التالي</small><b>${esc(nq.name)}</b><img src="media/${nw.id}.jpg" alt=""></button>`;
   const n=$('#cname');n.style.fontSize='100px';const wd=Math.max(...$$('span',n).map(s=>s.offsetWidth)),k=q.lines.length;n.style.fontSize=Math.min(innerHeight*(k===1?.34:k===2?.25:.18),n.parentNode.clientWidth/wd*100*(narrow()?.9:1),narrow()?110:999)+'px';return w};

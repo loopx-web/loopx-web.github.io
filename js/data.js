@@ -5,14 +5,16 @@ window.CATS={v:'فيديوهات الذكاء الاصطناعي',m:'موشن ج
 window.PHONE='970592681544';
 /* [رقم العمل, نوعه, المشروع] بترتيب ظهورهم بالمعرض */
 window.WORKS=[
-['rula','v','rula'],['s-hanadi','s','hanadi'],['m-shaban','m','shaban'],
-['d-majd1','d','majd'],['seafood','v','seafood'],['d-aura','d','aura'],['m-shaq','m','shaq'],['d-rosemary','d','rosemary'],
-['travela','v','travela'],['d-hseba','d','hseba'],['hanadi','v','hanadi'],['d-global1','d','global'],
-['svetee','v','svete'],['s-muvara','s','muvara'],['studiofocus','v','focus'],
-['d-european','d','european'],['happygate','v','happygate'],['d-lavera','d','lavera'],['m-fida','m','fida'],['d-qashou','d','qashou'],
-['almond','v','almond'],['d-kabul','d','kabul'],['asima','v','asima'],['d-majd2','d','majd'],
-['rtfit','v','rtfit'],['d-glow','d','glow'],['m-manal','m','manal'],['d-alwaad','d','alwaad'],['nabulsi','v','nabulsi'],
-['istanbul','v','istanbul'],['d-whitelily','d','whitelily'],['m-almond','m','almond'],['d-global2','d','global']
+['rula','v','rula'],['s-hanadi','s','hanadi'],['m-shaban','m','shaban'],['d-frida2','d','frida'],
+['d-majd1','d','majd'],['seafood','v','seafood'],['d-shereen5','d','shereen'],['d-aura','d','aura'],['m-shaq','m','shaq'],['d-rukn1','d','rukn'],
+['travela','v','travela'],['d-hanadi4','d','hanadi'],['d-rania2','d','rania'],['d-rosemary','d','rosemary'],
+['hanadi','v','hanadi'],['d-frida5','d','frida'],['d-hseba','d','hseba'],['d-global1','d','global'],['svetee','v','svete'],['d-shereen2','d','shereen'],
+['s-muvara','s','muvara'],['d-frida3','d','frida'],['studiofocus','v','focus'],['d-european','d','european'],['d-rania1','d','rania'],['happygate','v','happygate'],
+['d-hanadi5','d','hanadi'],['d-lavera','d','lavera'],['m-fida','m','fida'],['d-rukn2','d','rukn'],['d-qashou','d','qashou'],['almond','v','almond'],
+['d-shereen3','d','shereen'],['d-kabul','d','kabul'],['asima','v','asima'],['d-frida1','d','frida'],['d-majd2','d','majd'],['d-rania3','d','rania'],
+['rtfit','v','rtfit'],['d-glow','d','glow'],['d-hanadi1','d','hanadi'],['m-manal','m','manal'],['d-shereen4','d','shereen'],['d-alwaad','d','alwaad'],
+['nabulsi','v','nabulsi'],['d-frida6','d','frida'],['d-hanadi3','d','hanadi'],['istanbul','v','istanbul'],['d-rania4','d','rania'],['d-whitelily','d','whitelily'],
+['m-almond','m','almond'],['d-shereen1','d','shereen'],['d-global2','d','global'],['d-frida4','d','frida'],['d-hanadi2','d','hanadi']
 ].map(([id,cat,p])=>({id,cat,p}));
 /* bg/ink ألوان عالم المشروع، lines اسم المشروع مقسوم أسطر، idea الفكرة، craft التنفيذ */
 window.PROJECTS={
@@ -21,7 +23,7 @@ rula:{name:'Dr. Rula Elhaj',lines:['Dr. Rula','Elhaj'],kind:'عيادة أسنا
  craft:'شخصية كرتونية ثلاثية الأبعاد مولّدة بالذكاء الاصطناعي، ومشاهد للعيادة بإضاءة ذهبية دافئة، ونص عربي قصير مع كل لقطة.'},
 hanadi:{name:'Hanadi Beauty',lines:['Hanadi','Beauty'],kind:'منتجات عناية بالشعر والبشرة',bg:'#f8bfd0',ink:'#4d1029',url:'https://hanadibeauty.com/',site:'hanadi',
  idea:'عالم وردي من الفقاعات والضحك يحكي مع الأهل، ثم متجر يكمل نفس الإحساس من أول نظرة حتى سلة الشراء.',
- craft:'فيديو بالذكاء الاصطناعي يدمج المنتجات الحقيقية داخل مشاهد الأطفال، ومتجر إلكتروني عربي بأقسام للمنتجات والباقات.'},
+ craft:'فيديو بالذكاء الاصطناعي يدمج المنتجات الحقيقية داخل مشاهد الأطفال، ومتجر إلكتروني عربي بأقسام للمنتجات والباقات، وتصاميم سوشال بنفس العالم الوردي.'},
 shaban:{name:'Shaban Express',lines:['Shaban','Express'],kind:'توصيل طرود',bg:'#f26a1b',ink:'#fff8ef',
  idea:'«طردك وين صار؟» السؤال الذي يعرفه كل من ينتظر طرداً، والفيديو يجيب عنه برحلة كاملة من باب المحل إلى باب البيت.',
  craft:'مدينة مرسومة بمنظور آيزومتري، وشاحنة تقود الانتقال بين المشاهد، وعدّاد 24 ساعة، بألوان الشعار البرتقالي والكحلي.'},
@@ -37,6 +39,18 @@ seafood:{name:'البحر الأبيض المتوسط',lines:['البحر','ال
 shaq:{name:'شاق للنقل',lines:['شاق','للنقل'],kind:'نقل أثاث',bg:'#154a5b',ink:'#fff3dc',
  idea:'نقل البيت بلا وجع راس: غرفة كاملة تتغلّف وتتحمّل وتوصل قدّام عينك.',
  craft:'موشن جرافيك باللغة العبرية، بغرف وشخصيات آيزومترية وانتقالات تتبع حركة الشاحنة.'},
+frida:{name:'Frida',lines:['Frida'],kind:'معطرات منزل وملابس',bg:'#bcd0f7',ink:'#1d2387',
+ idea:'الرائحة لا تُصوَّر، فصار لكل عطر جوّه: لون وضوء وبتلات تطير حول العبوة.',
+ craft:'ستة تصاميم لخط المعطرات، المنتج في الوسط دائماً، والأثاث والقميص والفاكهة تشرح أين يُستخدم.'},
+rania:{name:'Rania Clinic',lines:['Rania','Clinic'],kind:'عيادة تجميل ورفلكسولوجي',bg:'#e7d5b8',ink:'#1f4a2b',
+ idea:'الشخصية تقف داخل الكلمة نفسها: الحرف يمتدّ ليفسح لها مكاناً في العنوان.',
+ craft:'أربعة تصاميم بالأخضر والذهبي، بين شخصيات كرتونية ثلاثية الأبعاد وصور هادئة للحوامل والأطفال.'},
+rukn:{name:'الركن الآمن',lines:['الركن','الآمن'],kind:'تأمين سيارات',bg:'#04203f',ink:'#f1cf83',
+ idea:'طريق على شكل لانهاية يقول إن الراحة مستمرة، وطريق ماطر يذكّرك لماذا تحتاجها.',
+ craft:'تصميمان بمشهد واحد واضح لكل رسالة، بكحلي وذهبي من شعار الدرع.'},
+shereen:{name:'Pilates Sport by Shereen',lines:['Pilates','by Shereen'],kind:'بيلاتس ولياقة للنساء',bg:'#f3bfdc',ink:'#7a0f5a',
+ idea:'مدرّبة كرتونية تقول ما تفكر فيه كل مشتركة: متى أوقف؟ وليش ما بشوف نتيجة؟',
+ craft:'خمسة تصاميم بشخصية ثلاثية الأبعاد متكررة، وعناوين ممدودة يتحرك الجسم بين حروفها.'},
 majd:{name:'Majd Gym',lines:['Majd','Gym'],kind:'نادٍ رياضي',bg:'#061a33',ink:'#7fd4ff',
  idea:'الطاقة تُرى قبل أن تُقرأ: اللاعب والعبوة في مركز دوامة ضوء زرقاء.',
  craft:'تصميمان لحملة البروتين بلغة بصرية واحدة: إضاءة نيون، وعضلات منحوتة بالظل، وعنوان ثلاثي الأبعاد.'},

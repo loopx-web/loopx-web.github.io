@@ -1,7 +1,10 @@
-import * as T from 'three';
-import {RoomEnvironment} from './vendor/RoomEnvironment.js';
-import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js';
+import * as T from './vendor/three.module.min.js';
+import {RoomEnvironment} from './vendor/RoomEnvironment.js?v=7';
+import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js?v=7';
 
+// متصفحات قديمة بدون roundRect
+CanvasRenderingContext2D.prototype.roundRect??=function(x,y,w,h,r){r=Math.min(r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+const root=document.documentElement;
 const cv=document.getElementById('gl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
 R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.92;
@@ -36,15 +39,26 @@ const loop=group(mesh(tube,gloss('#ffffff',{vertexColors:true,roughness:.18})),r
 
 // هاتف الفيديو
 const phone=group(mesh(box(1.72,3.5,.2,.1),M.metal),mesh(box(1.66,3.44,.22,.11),M.dark));
-{const mask=screen(1.54,3.3,.17,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h)}).material.map;const s=screen(1.54,3.3,.17,(x,w,h)=>{
+{const s=screen(1.54,3.3,.17,(x,w,h)=>{
   const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b2f8f');g.addColorStop(.45,'#ff9d3c');g.addColorStop(.6,'#ffd36b');x.fillStyle=g;x.fillRect(0,0,w,h);
   disc(x,'#fff3cf',w*.62,h*.42,w*.17);
   [['#e2801c',.55,.1],['#a84a1b',.66,-.09],['#3d1d3a',.78,.07]].forEach(([c,y,b])=>{x.fillStyle=c;x.beginPath();x.moveTo(0,h*(y+b*.4));x.bezierCurveTo(w*.35,h*(y-b),w*.6,h*(y+b),w,h*(y-b*.5));x.lineTo(w,h);x.lineTo(0,h);x.fill()});
   rr(x,'#fff',w*.08,h*.93,w*.84,h*.011,4);rr(x,'#ffc62e',w*.08,h*.93,w*.38,h*.011,4);disc(x,'#ffc62e',w*.46,h*.9355,w*.03);rr(x,'#0a1433',w*.34,h*.02,w*.32,h*.026,20)});
 s.position.z=.116;phone.add(s);
-const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='auto';v.src='media/reel.mp4';
-v.addEventListener('playing',()=>{const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;s.material.alphaMap=mask;s.material.map=t;s.material.needsUpdate=true;pb.visible=false},{once:true});
-if(!still)v.play().catch(()=>{});
+// نرسم الفيديو على كانفس الشاشة (Safari على الجوال ما بيعرض الفيديو كـ texture مباشرة)
+const tex=s.material.map,cx=tex.image.getContext('2d'),W=tex.image.width,H=tex.image.height;
+const cover=(o,w,h)=>{const k=Math.max(W/w,H/h);cx.drawImage(o,(W-w*k)/2,(H-h*k)/2,w*k,h*k);tex.needsUpdate=true};
+let live=false,seen=-1;
+const im=new Image();im.onload=()=>{if(!live)cover(im,im.naturalWidth,im.naturalHeight)};im.src='media/hanadi.jpg';
+const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.src='media/reel.mp4';
+v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';v.setAttribute('aria-hidden','true');
+const probe=document.createElement('canvas');probe.width=probe.height=8;const px=probe.getContext('2d',{willReadFrequently:true});
+phone.userData.tick=()=>{
+  if(v.paused||v.readyState<2||Math.abs(v.currentTime-seen)<.04)return;seen=v.currentTime;
+  if(!live){px.clearRect(0,0,8,8);px.drawImage(v,0,0,8,8);if(!px.getImageData(0,0,8,8).data.some((n,i)=>i%4<3&&n>24))return;live=true;pb.visible=false}
+  cover(v,v.videoWidth,v.videoHeight);
+};
+if(!still){document.body.append(v);const go=()=>v.play().catch(()=>{});go();for(const e of['touchend','click'])addEventListener(e,()=>v.paused&&go(),{passive:true});document.addEventListener('visibilitychange',()=>document.hidden||go())}
 const tri=new T.Shape();tri.moveTo(-.13,.2);tri.lineTo(.22,0);tri.lineTo(-.13,-.2);
 const pb=group(mesh(new T.CylinderGeometry(.44,.44,.13,56),M.white,[0,0,0],[Math.PI/2,0,0]),mesh(new T.ExtrudeGeometry(tri,{depth:.06,bevelSize:.03,bevelThickness:.03,bevelSegments:4}),M.blue,[0,0,.06]));
 pb.position.set(0,-.05,.42);phone.add(pb)}
@@ -103,6 +117,7 @@ const pose=t=>{
   stage.scale.setScalar(T.MathUtils.lerp(T.MathUtils.lerp(big,small,lo),small*.86,end));stage.position.y=T.MathUtils.lerp(low,VH*.16,lo);
   stage.rotation.set(sy*.12,sx*.22,0);
 };
+cv.addEventListener('webglcontextlost',()=>{on=false;cv.classList.remove('on');root.classList.remove('gl')});
 let last=0,t=0;
 const frame=now=>{
   requestAnimationFrame(frame);
@@ -111,8 +126,11 @@ const frame=now=>{
   if(on&&m.top<=0&&m.bottom>=innerHeight)return; // المعرض مغطي المشهد
   if(!still)t+=dt;
   const k=still?1:1-Math.exp(-dt*6);cur+=(target()-cur)*k;sx+=(mx-sx)*k*.6;sy+=(my-sy)*k*.6;
-  pose(t);R.render(scene,cam);
-  if(!on){on=true;cv.classList.add('on')}
+  phone.userData.tick();pose(t);R.render(scene,cam);
+  if(!on){ // نخفي الصور البديلة بس إذا المشهد انرسم فعلاً
+    const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d');x.drawImage(cv,0,0,40,40);
+    if(x.getImageData(0,0,40,40).data.some((v,i)=>i%4===3&&v>40)){on=true;cv.classList.add('on');root.classList.add('gl')}
+  }
 };
 if(!still)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});
 new ResizeObserver(size).observe(document.body);addEventListener('resize',size);

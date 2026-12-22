@@ -52,5 +52,9 @@ document.querySelectorAll('.more').forEach(a=>a.addEventListener('click',()=>{ca
 rail.onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
 $('box').onclick=e=>{const b=e.target.closest('button');if(e.target===$('box')||b&&'x' in b.dataset)$('box').close();else if(b)open(at+ +b.dataset.go)};
 $('box').onclose=()=>{$('show').innerHTML='';settle()};
+// شريط أسماء العملاء
+{const n=[...new Set(works.map(w=>w.title))].map(t=>`<li><bdi>${esc(t)}</bdi></li>`).join('');$('names').innerHTML=`<ul>${n}</ul><ul aria-hidden="true">${n}</ul>`}
+// الهيدر وزر الواتساب حسب مكان الصفحة
+{const bar=()=>{const y=scrollY,t=$('talk').offsetTop-innerHeight*.45;document.body.classList.toggle('down',y>40);document.body.classList.toggle('mid',y>innerHeight*.6&&y<t)};addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);bar()}
 draw();
 }

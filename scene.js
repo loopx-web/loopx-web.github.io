@@ -89,13 +89,16 @@ const wave=(r,x)=>mesh(new T.TorusGeometry(r,.075,16,48,1.3),M.sky,[x,.36,0],[0,
 horn.add(parts,grip,wave(1.15,1),wave(1.65,1.05));horn.children.forEach(o=>o.position.x-=.35)}
 
 // مواضع كل مجسم بكل قسم: [x,y,z, rx,ry,rz, حجم]
-const K=[ // الأقسام: البداية، الأعمال، فيديو، مواقع، حملات، تواصل
- [loop,[[0,0,-.6,.05,.12,0,1.12],[0,0,-1,.1,.5,0,1.12],[0,.1,-2.6,.1,.5,.06,1.1],[0,.2,-2.8,-.1,-.45,-.06,1.1],[0,.1,-2.8,.1,.4,.06,1.1],[0,0,-.6,.05,-.12,0,1.12]]],
- [phone,[[0,-.1,1.9,0,-.12,0,.9],[0,-.1,1.9,0,-.4,0,.9],[0,0,1.2,.03,.32,.03,1.18],[-11,0,-3,0,2,0,.5],[-11,0,-3,0,2,0,.5],[0,-.1,1.9,0,.12,0,.9]]],
- [lap,[[2.75,-.95,1.5,.2,-.42,0,.5],[2.9,-1,1.5,.2,-.8,0,.5],[11,-.5,-2,.3,-2,0,.4],[0,.05,.8,.3,.38,0,1.08],[11,-.5,-2,.3,-2,0,.4],[2.75,-.95,1.5,.2,-.42,0,.5]]],
- [horn,[[-2.75,-.95,1.5,.1,.35,.1,.5],[-2.9,-1,1.5,.1,0,.1,.5],[-11,-.5,-3,0,-1,0,.4],[-11,-.5,-3,0,-1,0,.4],[0,0,1,.1,-.35,.05,1.1],[-2.75,-.95,1.5,.1,.35,.1,.5]]]
+const K=[ // الأقسام: البداية، الأعمال، التواصل
+ [loop,[[0,0,-.6,.05,.12,0,1.12],[0,0,-1,.1,.5,0,1.12],[0,0,-.6,.05,-.12,0,1.12]]],
+ [phone,[[0,-.1,1.9,0,-.12,0,.9],[0,-.1,1.9,0,-.4,0,.9],[0,-.1,1.9,0,.12,0,.9]]],
+ [lap,[[2.75,-.95,1.5,.2,-.42,0,.5],[2.9,-1,1.5,.2,-.8,0,.5],[2.75,-.95,1.5,.2,-.42,0,.5]]],
+ [horn,[[-2.75,-.95,1.5,.1,.35,.1,.5],[-2.9,-1,1.5,.1,0,.1,.5],[-2.75,-.95,1.5,.1,.35,.1,.5]]]
 ];
 const stage=new T.Group();scene.add(stage);
+{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,4,24,.75)');g.addColorStop(1,'rgba(0,4,24,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
+const sh=new T.Mesh(new T.PlaneGeometry(8.6,1.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));sh.position.set(0,-2.05,-.8);sh.renderOrder=-1;stage.add(sh)} // ظل تحت المشهد
+const talk=document.getElementById('talk'),talkH=talk.querySelector('h2');
 const holds=K.map(([o])=>{o.rotation.set(0,0,0);const h=group(o);stage.add(h);return h});
 const secs=[...document.querySelectorAll('.scene'),document.getElementById('work')].sort((a,b)=>a.offsetTop-b.offsetTop);
 let mids=[],narrow=false,cur=0,mx=0,my=0,sx=0,sy=0,on=false,VH=1,low=0,big=1,small=1;
@@ -105,17 +108,18 @@ const size=()=>{
   const w=cv.clientWidth,h=cv.clientHeight;narrow=w<=760;
   R.setPixelRatio(Math.min(devicePixelRatio,narrow?1.75:2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   const vh=2*cam.position.z*Math.tan(cam.fov*Math.PI/360),vw=vh*cam.aspect;
-  VH=vh;{const A=vh*Math.max(.34,1-(document.querySelector(".hero .cta").getBoundingClientRect().bottom+scrollY+14)/h);low=-vh/2+A*.5;big=Math.min(vw*.96/8.1,A/4.7)}small=Math.min(vw*.96/6.4,vh*.52/4.3);
+  VH=vh;{const A=vh*Math.max(.34,1-(document.querySelector(".hero .cta").getBoundingClientRect().bottom+scrollY+14)/h);low=-vh/2+A*.5;big=Math.min(vw*.96/8.1,A/5.3)}small=Math.min(vw*.96/6.4,vh*.52/4.3);
 };
+const amp=still?.45:1; // حركة أهدى لمن مفعّل تقليل الحركة
 const v=new T.Vector3(),tan=new T.Vector3(),Z=new T.Vector3(0,0,1);
 const pose=t=>{
   const a=Math.min(Math.floor(cur),K[0][1].length-2),f=cur-a;
   K.forEach(([o,k],i)=>{const p=k[a].map((n,j)=>n+(k[a+1][j]-n)*f),h=holds[i],b=t*.9+i*1.7;
-    h.position.set(p[0],p[1]+Math.sin(b)*.07,p[2]);h.rotation.set(p[3]+Math.sin(b*.7)*.04,p[4]+Math.cos(b*.6)*.07,p[5]);h.scale.setScalar(p[6])});
-  const u=(t*.045+cur*.22+.06)%1;ring.position.copy(curve.getPointAt(u,v));ring.quaternion.setFromUnitVectors(Z,curve.getTangentAt(u,tan));
-  const lo=T.MathUtils.smoothstep(cur,1,2),end=T.MathUtils.smoothstep(cur,4,5);
-  stage.scale.setScalar(T.MathUtils.lerp(T.MathUtils.lerp(big,small,lo),small*.86,end));stage.position.y=T.MathUtils.lerp(low,VH*.16,lo);
-  stage.rotation.set(sy*.12,sx*.22,0);
+    h.position.set(p[0],p[1]+Math.sin(b*1.5)*(i?.16:.06)*amp,p[2]);h.rotation.set(p[3]+Math.sin(b*.9)*.07*amp,p[4]+Math.cos(b)*(i?.3:.1)*amp,p[5]+Math.sin(b*1.2)*(i?.05:.02)*amp);h.scale.setScalar(p[6])});
+  const u=(t*.09+cur*.22+.06)%1;ring.position.copy(curve.getPointAt(u,v));ring.quaternion.setFromUnitVectors(Z,curve.getTangentAt(u,tan));
+  const lo=T.MathUtils.smoothstep(cur,1,2);
+  stage.scale.setScalar(T.MathUtils.lerp(big,Math.min(small*.86,VH*.3/4.4),lo));{const h=innerHeight,m=(Math.max(66,talk.getBoundingClientRect().top)+talkH.getBoundingClientRect().top)/2;stage.position.y=T.MathUtils.lerp(low,VH*(.5-m/h),lo)};
+  stage.rotation.set(sy*.12+Math.sin(t*.6)*.05*amp,sx*.22+Math.sin(t*.75)*(narrow?.3:.1)*amp,0);
 };
 cv.addEventListener('webglcontextlost',()=>{on=false;cv.classList.remove('on');root.classList.remove('gl')});
 let last=0,t=0;
@@ -124,7 +128,7 @@ const frame=now=>{
   const dt=Math.min(.12,(now-last)/1000);last=now;
   const m=document.getElementById('work').getBoundingClientRect();
   if(on&&m.top<=0&&m.bottom>=innerHeight)return; // المعرض مغطي المشهد
-  if(!still)t+=dt;
+  t+=dt*(still?.5:1);
   const k=still?1:1-Math.exp(-dt*6);cur+=(target()-cur)*k;sx+=(mx-sx)*k*.6;sy+=(my-sy)*k*.6;
   phone.userData.tick();pose(t);R.render(scene,cam);
   if(!on){ // نخفي الصور البديلة بس إذا المشهد انرسم فعلاً

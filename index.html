@@ -2,49 +2,109 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>أعمال LoopX</title>
-<meta name="claude:search" content="معرض أعمال LoopX بواجهة ثلاثية الأبعاد في الوسط: فيديوهات بالذكاء الاصطناعي وموشن جرافيك وتصاميم سوشال ميديا ومواقع لعملاء من قطاعات مختلفة. يتصفح الزائر الأعمال في شريط دوّار أو شبكة، ويشغّل أي فيديو، ويتواصل عبر واتساب أو إنستغرام. 3D portfolio, showreel.">
-<meta name="description" content="فيديوهات بالذكاء الاصطناعي، مواقع ومتاجر إلكترونية، وحملات إعلانية. تصفّح أعمال LoopX.">
-<meta property="og:title" content="أعمال LoopX"><meta property="og:description" content="فيديوهات AI، مواقع ومتاجر، وحملات إعلانية."><meta name="theme-color" content="#041034">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23061640'/%3E%3Cpath d='M60 62C46 40 20 38 20 62s26 22 40 0 40-24 40 0-26 22-40 0Z' fill='none' stroke='%234fb0ff' stroke-width='13'/%3E%3Ccircle cx='97' cy='34' r='7' fill='%23ffc62e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=11">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LoopX | إبداع بلا حدود. تأثير يصنع الفرق.</title>
+<meta name="description" content="LoopX وكالة إبداعية رقمية: فيديوهات بالذكاء الاصطناعي، موشن جرافيك، تصاميم سوشيال ميديا، ومواقع إلكترونية. تصفّح 33 عملاً حقيقياً وابدأ مشروعك.">
+<meta name="theme-color" content="#030a26">
+<link rel="canonical" href="https://loopx-web.github.io/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_PS"><meta property="og:url" content="https://loopx-web.github.io/">
+<meta property="og:title" content="LoopX | إبداع بلا حدود. تأثير يصنع الفرق."><meta property="og:description" content="فيديوهات بالذكاء الاصطناعي، موشن جرافيك، تصاميم سوشيال ميديا، ومواقع إلكترونية.">
+<meta property="og:image" content="https://loopx-web.github.io/media/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23061640'/%3E%3Cpath d='M60 62C46 40 16 40 16 62s30 22 44 0 44-22 44 0-30 22-44 0Z' fill='none' stroke='%234fb0ff' stroke-width='13'/%3E%3Ccircle cx='98' cy='34' r='8' fill='%23ffc62e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/kufam-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=20">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"LoopX","url":"https://loopx-web.github.io/","image":"https://loopx-web.github.io/media/og.jpg","telephone":"+970592681544","sameAs":["https://www.instagram.com/loopx.web/"],"description":"وكالة إبداعية رقمية: فيديوهات بالذكاء الاصطناعي، موشن جرافيك، تصاميم سوشيال ميديا، ومواقع إلكترونية."}</script>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
-<header><div class="wrap">
-  <a class="logo" href="#top" aria-label="LoopX"><svg viewBox="0 0 120 64" fill="none" aria-hidden="true"><path d="M60 34C44 10 12 8 12 34s32 24 48 0 48-26 48 0-32 24-48 0Z" stroke="#4fb0ff" stroke-width="14"/><circle cx="106" cy="8" r="7" fill="#ffc62e"/></svg><span>Loop<b>X</b></span></a>
-  <nav aria-label="أقسام الصفحة"><a href="#work">الأعمال</a><a href="#designs">التصاميم</a></nav>
-  <a class="mini" href="#talk">تواصل معنا</a>
-</div></header>
+<a class="skip" href="#work">انتقل إلى الأعمال</a>
+<div id="load" aria-hidden="true"><svg viewBox="0 0 200 100"><path pathLength="1" d="M100 50C78 14 20 14 20 50s58 36 80 0 80-36 80 0-58 36-80 0Z"/></svg></div>
 
-<section class="scene hero" id="top"><img class="still" src="media/3d/hero.webp" alt="" fetchpriority="high"><div class="wrap"><div class="txt">
-  <h1>حلول رقمية تصنع نموّك</h1>
-  <p>فيديوهات AI، موشن جرافيك، تصاميم سوشال ميديا، ومواقع تليق بمشروعك.</p>
-  <div class="cta"><a class="btn" href="#work">تصفّح الأعمال</a><a class="btn alt" href="#talk">احكي معنا</a></div>
-</div></div></section>
+<header id="bar">
+  <a class="logo" href="#top" aria-label="LoopX، أول الصفحة"><svg viewBox="0 0 120 64" fill="none" aria-hidden="true"><path d="M60 34C44 10 12 8 12 34s32 24 48 0 48-26 48 0-32 24-48 0Z" stroke="#4fb0ff" stroke-width="14"/><circle cx="106" cy="8" r="7" fill="#ffc62e"/></svg><span>Loop<b>X</b></span></a>
+  <nav aria-label="أقسام الموقع"><a href="#work">الأعمال</a><a href="#services">الخدمات</a><a href="#about">من نحن</a></nav>
+  <a class="go" href="#start" data-mag><span>ابدأ مشروعك</span></a>
+</header>
 
-<main id="work">
-  <a id="offers" href="https://wa.me/970592681544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20LoopX%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D8%B1%D9%88%D8%B6%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%B3%D9%86%D8%A9%202026" target="_blank" rel="noopener" aria-label="عروض نهاية سنة 2026، اسألنا عنها على واتساب"></a>
-  <div class="wrap top"><h2>أعمال نفّذناها لعملائنا</h2><p>اكبس على أي عمل لتشوفه كامل.</p><div class="tabs" id="tabs" role="group" aria-label="نوع العمل"></div></div>
-  <div id="rail" tabindex="0" role="region" aria-label="الأعمال"></div>
-  <div class="arrows"><button id="prev" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button id="all" aria-pressed="false">عرض الكل</button><button id="next" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button></div>
-  <section id="designs"><div class="wrap top"><h2>خدمة التصاميم</h2><p>بنصمّم بوستات وإعلانات سوشال ميديا بهوية مشروعك. هاي نماذج من شغلنا.</p></div>
-  <div class="wrap" id="dgrid"></div>
-  <div class="cta"><a class="btn" href="https://wa.me/970592681544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20LoopX%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85" target="_blank" rel="noopener">اطلب تصميم</a><button class="btn alt" id="dall">كل التصاميم</button></div></section>
+<main>
+<section id="top" data-tone="dark">
+  <div class="pin">
+    <canvas id="loop" aria-hidden="true"></canvas>
+    <img class="flat" data-src="media/loop-still.webp" alt="" hidden>
+    <div class="head">
+      <h1><span class="ln">إبداع بلا حدود.</span> <span class="ln">تأثير يصنع الفرق.</span></h1>
+      <div class="side">
+        <p>نحوّل الأفكار إلى تجارب رقمية تلفت الأنظار، وتمنح علامتك التجارية حضوراً مختلفاً.</p>
+        <div class="acts"><a class="btn" href="#work" data-mag><span>اكتشف أعمالنا</span></a><a class="btn line" href="#start" data-mag><span>خلّينا نبدأ مشروعك</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reel" data-tone="dark" aria-label="شوريل">
+  <div class="pin"><div class="frame"><video muted loop playsinline preload="none" data-wide="media/showreel.mp4" data-tall="media/showreel-m.mp4" poster="media/showreel.jpg" aria-label="مونتاج صامت من فيديوهات LoopX"></video></div>
+  <p class="say"><span>كل لقطة هون</span> <span>من شغلنا</span></p></div>
+</section>
+
+<section id="selected" data-tone="dark" aria-label="مشاريع مختارة"><div class="pin" id="slides"></div></section>
+
+<section id="work" data-tone="light">
+  <div class="wrap"><h2 class="huge" data-words>كل الأعمال</h2>
+  <div class="filters" id="filters" role="group" aria-label="صنّف الأعمال"></div></div>
+  <div id="wall"></div>
+  <div class="wrap mid"><button class="btn dark" id="more" hidden data-mag><span></span></button></div>
+</section>
+
+<a id="offers" href="https://wa.me/970592681544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20LoopX%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D8%B1%D9%88%D8%B6%20%D9%86%D9%87%D8%A7%D9%8A%D8%A9%20%D8%B3%D9%86%D8%A9%202026" target="_blank" rel="noopener" aria-label="عروض نهاية سنة 2026، اسألنا عنها على واتساب"></a>
+
+<div id="services">
+<section class="svc ai" data-tone="dark" data-svc="v">
+  <div class="wrap duo"><h2 data-words>فيديوهات بالذكاء الاصطناعي</h2><p>مشاهد سينمائية ما كانت ممكنة بكاميرا وميزانية عادية، مكتوبة ومخرجة لإعلانك.</p></div>
+  <div class="slats" id="slats"></div>
+</section>
+<section class="svc mo" data-tone="light" data-svc="m">
+  <div class="pin"><div class="wrap duo"><h2 data-words>موشن جرافيك</h2><p>رسم يتحرّك ليشرح فكرتك في أقل من دقيقة.</p></div>
+  <div class="curve" id="curve"><svg viewBox="0 0 1400 560" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M1380 470C1130 470 1120 90 850 90S590 470 370 430 140 120 20 100"/><path class="ink" pathLength="1" d="M1380 470C1130 470 1120 90 850 90S590 470 370 430 140 120 20 100"/></svg><i class="ball"></i></div></div>
+</section>
+<section class="svc so" data-tone="dark" data-svc="d">
+  <div class="pin"><div class="track" id="track"><div class="intro"><h2 data-words>تصاميم السوشيال ميديا</h2><p>بوست يوقّف الإصبع قبل ما يكمّل سحب.</p></div></div></div>
+</section>
+<section class="svc we" data-tone="light" data-svc="s">
+  <div class="wrap duo"><h2 data-words>المواقع الإلكترونية</h2><p>متاجر ومواقع تعيش على كل الشاشات. اسحب الصفحة وشوفها بتتحرّك جوا الأجهزة.</p></div>
+  <div class="wrap devices"><div class="laptop"><div class="scr"><img id="wd" src="media/w/hanadi.jpg" alt="متجر Hanadi Beauty على الكمبيوتر" loading="lazy" width="1100" height="3972"></div><i></i></div><div class="phone"><div class="scr"><img id="wm" src="media/w/hanadi-m.jpg" alt="متجر Hanadi Beauty على الجوال" loading="lazy" width="440" height="4738"></div></div></div>
+  <div class="wrap sites" id="sites" role="group" aria-label="اختر الموقع"></div>
+</section>
+</div>
+
+<section id="about" data-tone="dark">
+  <div class="wrap"><p class="manifest" id="manifest">LoopX وكالة إبداعية رقمية. نكتب الفكرة، ونخرجها، ونحرّكها، ونبني لها موقعاً. نؤمن أن الإعلان الجيد لا يقاطع الناس، بل يجعلهم يتوقّفون بإرادتهم.</p></div>
+  <div class="wrap how"><h2 data-words>من الفكرة إلى التنفيذ</h2>
+    <div class="path" id="path"><svg viewBox="0 0 1200 520" fill="none" aria-hidden="true"><path class="base" d="M600 260C470 60 90 60 90 260s380 200 510 0 510-200 510 0-380 200-510 0Z"/><path class="ink" pathLength="1" d="M600 260C470 60 90 60 90 260s380 200 510 0 510-200 510 0-380 200-510 0Z"/><circle class="pt" r="17"/></svg>
+    <ol><li><b>نسمعك</b><span>تحكي لنا عن مشروعك وجمهورك وشو بدك يصير.</span></li><li><b>نكتب الفكرة</b><span>توجّه إبداعي واحد واضح، قبل أي تصميم.</span></li><li><b>ننفّذ</b><span>إخراج وتصميم وتحريك وبرمجة، وبتشوف الشغل وهو يكبر.</span></li><li><b>نسلّم</b><span>ملاحظاتك الأخيرة، ثم ملفات جاهزة للنشر.</span></li></ol></div></div>
+</section>
+
+<section id="start" data-tone="dark">
+  <div class="wrap grid"><div class="call"><h2 data-words>مشروعك القادم يستحق أن يكون مختلفاً.</h2><p class="us">خلّينا نصنعه معاً.</p>
+    <div class="ways"><a href="https://wa.me/970592681544" target="_blank" rel="noopener">واتساب <bdi dir="ltr">+970 592 681 544</bdi></a><a href="https://www.instagram.com/loopx.web/" target="_blank" rel="noopener">إنستغرام <bdi dir="ltr">@loopx.web</bdi></a></div></div>
+  <form id="form" novalidate>
+    <fieldset><legend>شو بتحتاج؟</legend><div class="chips" id="chips"></div></fieldset>
+    <label>اسمك<input name="name" autocomplete="name" required></label>
+    <label>اسم المشروع أو النشاط<input name="biz" autocomplete="organization"></label>
+    <label>احكيلنا عن الفكرة<textarea name="msg" rows="3"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" data-mag><span>أرسل الطلب على واتساب</span></button>
+    <p class="note">بيفتح واتساب برسالة مرتّبة من اللي كتبته، وإنت بتكبس إرسال.</p>
+  </form></div>
+  <footer class="wrap"><span>© 2026 LoopX</span><a href="#top">لأول الصفحة</a></footer>
+</section>
 </main>
 
-<section class="scene low" id="talk"><img class="still" src="media/3d/talk.webp" alt="" loading="lazy"><div class="wrap"><div class="txt">
-  <h2>مشروعك الجاي يبدأ برسالة</h2>
-  <p>ابعت لنا فكرتك على واتساب <bdi dir="ltr">+970 592 681 544</bdi> أو إنستغرام <bdi>@loopx.web</bdi></p>
-  <div class="cta"><a class="btn" href="https://wa.me/970592681544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20LoopX%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2Zm0 18.1a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .8.8-2.950-.2-.3A8.150 8.150 0 1 1 12 20.100Zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.13-.16.240-.63.8-.78.960-.140.160-.29.180-.53.060-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.140-.25-.02-.38.110-.5l.37-.43c.120-.14.160-.25.250-.41.080-.16.040-.31-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.060-.65.310-.22.240-.86.840-.86 2.050s.88 2.380 1 2.540c.120.160 1.730 2.640 4.190 3.700.59.250 1.040.4 1.400.52.590.180 1.120.160 1.540.100.470-.07 1.460-.6 1.660-1.170.21-.58.210-1.070.140-1.170-.06-.110-.22-.170-.46-.290Z"/></svg>راسلنا على واتساب</a><a class="btn alt" href="https://www.instagram.com/loopx.web/" target="_blank" rel="noopener">إنستغرام</a></div>
-</div></div></section>
-<footer><div class="wrap"><span>LoopX للتكنولوجيا وخدمات التسويق</span><a href="#top">لأول الصفحة</a></div></footer>
-
-<a id="wa" href="https://wa.me/970592681544?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20LoopX%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%D9%85%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.1-1.4A10 10 0 1 0 12 2Zm0 18.1a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .8.8-2.950-.2-.3A8.150 8.150 0 1 1 12 20.100Zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.13-.16.240-.63.8-.78.960-.140.160-.29.180-.53.060-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.140-.25-.02-.38.110-.5l.37-.43c.120-.14.160-.25.250-.41.080-.16.040-.31-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.060-.65.310-.22.240-.86.840-.86 2.050s.88 2.380 1 2.540c.120.160 1.730 2.640 4.190 3.700.59.250 1.040.4 1.400.52.590.180 1.120.160 1.540.100.470-.07 1.460-.6 1.660-1.170.21-.58.210-1.070.140-1.170-.06-.110-.22-.170-.46-.290Z"/></svg></a>
-<dialog id="box" aria-labelledby="bt"><div id="show"></div><div class="info"><div><strong id="bt"></strong><span id="bk"></span></div><div class="acts" id="acts"></div></div></dialog>
-<script src="works.js?v=11"></script>
-<script src="gallery.js?v=11"></script>
-<script type="module" src="scene.js?v=11"></script>
+<div id="dock"><a href="#work">الأعمال</a><a class="hot" href="#start">ابدأ مشروعك</a></div>
+<div id="cur" aria-hidden="true"><span></span></div>
+<div id="case" role="dialog" aria-modal="true" aria-labelledby="cname" hidden></div>
+<noscript><style>#load{display:none}</style><p style="padding:40px;text-align:center">لتشوف الأعمال فعّل JavaScript، أو راسلنا على واتساب: +970592681544</p></noscript>
+<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script>
+<script src="js/data.js?v=20" defer></script><script type="module" src="js/main.js?v=20"></script>
 </body>
 </html>

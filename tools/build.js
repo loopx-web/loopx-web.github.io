@@ -1,7 +1,7 @@
 // يبني index.html وصفحات المعارض من tools/data.js:  node tools/build.js
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const{SERVICES,PROJECTS:P,PHONE,CELLS}=require('./data.js');
-const R=path.join(__dirname,'..'),V=50,SITE='https://loopx-web.github.io/';
+const R=path.join(__dirname,'..'),V=51,SITE='https://loopx-web.github.io/';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 const secs=id=>Math.round(+execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',path.join(R,'media',id+'.mp4')]));
@@ -63,11 +63,13 @@ ${foot('')}
 fs.writeFileSync(path.join(R,'index.html'),home);
 
 /* ---------- المعارض ---------- */
+/* عرض النسخة الوسط: 840 أو أصغر إذا الأصل أصغر */
+const mid=id=>{const b=fs.readFileSync(path.join(R,'media',id+'.jpg'));for(let i=2;i<b.length;){const m=b[i+1],n=b.readUInt16BE(i+2);if(m>=0xc0&&m<=0xc2)return Math.min(840,b.readUInt16BE(i+7));i+=2+n}return 840};
 const film=s=>s.cat==='v'||s.cat==='m';
 const item=(s,[id,p],i)=>{const q=P[p],ask=`مرحبا LoopX، عجبني عمل "${q.name}" وبدي ${s.want} مشابه`.replace('سوشيال ميديا مشابه','سوشيال ميديا مشابهة');
   const src=film(s)?`../media/${id}.mp4`:`../media/${id}.jpg`,w=film(s)?720:1080,h=film(s)?1280:1350;
   const sizes=s.cat==='d'?`(max-width:820px) ${i%9?'50vw':'100vw'}, ${i%9?'24vw':'48vw'}`:s.cat==='m'?'(max-width:820px) 60vw, 380px':`(max-width:820px) ${i%3?'50vw':'100vw'}, 24vw`;
-  return`<li><a class="item" id="${id}" href="${src}" data-kind="${film(s)?'v':'i'}" data-name="${esc(q.name)}" data-sub="${esc(q.kind)}" data-ask="${esc(wa(ask))}"${film(s)?'':` aria-label="تصميم ${esc(q.name)}، ${esc(q.kind)}، كبّر"`}><span class="pic"><img src="../media/t/${id}.webp" srcset="../media/t/${id}.webp 560w, ../media/${id}.jpg ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="" ${i<4?'':'loading="lazy" '}decoding="async"></span>${film(s)?`<span class="cap"><b>${esc(q.name)}</b><span>${esc(q.kind)}</span><i>${time(secs(id))}</i></span>`:''}</a></li>`};
+  return`<li><a class="item" id="${id}" href="${src}" data-kind="${film(s)?'v':'i'}" data-name="${esc(q.name)}" data-sub="${esc(q.kind)}" data-ask="${esc(wa(ask))}"${film(s)?'':` aria-label="تصميم ${esc(q.name)}، ${esc(q.kind)}، كبّر"`}><span class="pic"><img src="../media/t/${id}.webp" srcset="../media/t/${id}.webp 560w, ../media/t/${id}-m2.webp ${film(s)?720:mid(id)}w" sizes="${sizes}" width="${w}" height="${h}" alt="" ${i<4?'':'loading="lazy" '}decoding="async"></span>${film(s)?`<span class="cap"><b>${esc(q.name)}</b><span>${esc(q.kind)}</span><i>${time(secs(id))}</i></span>`:''}</a></li>`};
 const site=(s,[id,p])=>{const q=P[p],w=`../media/w/${q.site}`;return`<article class="site" id="${id}"><div class="mock"><div class="laptop"><div class="scr"><img src="${w}.webp" width="1100" height="3972" alt="متجر ${esc(q.name)} على الكمبيوتر" decoding="async"></div><i></i></div><div class="phone"><div class="scr"><img src="${w}-m.webp" width="440" height="4738" alt="متجر ${esc(q.name)} على الجوال" decoding="async"></div></div></div>
   <div class="about"><h2>${esc(q.name)}</h2><p>${esc(q.kind)}</p><a class="btn" href="${q.url}" target="_blank" rel="noopener">زيارة الموقع</a><a class="btn line" href="${wa(`مرحبا LoopX، عجبني موقع "${q.name}" وبدي موقع مشابه`)}" target="_blank" rel="noopener">اطلب خدمة مشابهة</a></div></article>`};
 for(const s of SERVICES){const n=s.works.length,ask=wa(`مرحبا LoopX، بدي ${s.want}`),url=`${SITE}${s.slug}/`;

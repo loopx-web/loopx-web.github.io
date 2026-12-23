@@ -22,7 +22,7 @@ const drop=()=>{if(v){v.pause();v.removeAttribute('src');v.load();v=null}mid.tex
 const show=i=>{drop();at=(i+items.length)%items.length;const a=items[at],img=a.querySelector('img');
   q('#vn').textContent=a.dataset.name;q('#vs').textContent=a.dataset.sub;q('.bot .btn').href=a.dataset.ask;
   const film=a.dataset.kind==='v';ctl.hidden=!film;D.classList.toggle('film',film);
-  if(film){v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster=img.src.replace('/t/','/').replace('.webp','.jpg');v.width=720;v.height=1280;v.setAttribute('aria-label',`فيديو ${a.dataset.name}`);const me=v;
+  if(film){v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.poster=img.currentSrc||img.src;v.width=720;v.height=1280;v.setAttribute('aria-label',`فيديو ${a.dataset.name}`);const me=v;
     seek.value=0;seek.style.setProperty('--p','0%');tm.textContent=a.querySelector('.cap i').textContent;
     v.onplay=v.onpause=()=>{if(me!==v)return;D.classList.toggle('paused',v.paused);set(B('play'),v.paused?PLAY:PAUSE,v.paused?'تشغيل':'إيقاف مؤقت')};
     v.ontimeupdate=()=>{if(me!==v||!v.duration)return;if(!drag){seek.value=v.currentTime/v.duration*1000;seek.style.setProperty('--p',seek.value/10+'%')}tm.textContent=`${time(v.currentTime)} / ${time(v.duration)}`;seek.setAttribute('aria-valuetext',tm.textContent)};

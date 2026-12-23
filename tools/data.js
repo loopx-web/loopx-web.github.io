@@ -1,21 +1,28 @@
-/* كل الأعمال. لإضافة عمل جديد: حط الملفات بمجلد media، وضيف سطر بـ WORKS، واربطه بمشروع بـ PROJECTS.
-   cat: v فيديو AI، m موشن جرافيك، d تصميم سوشال، s موقع
-   ملفات الفيديو: media/<id>.mp4 و media/<id>.jpg و media/p/<id>.mp4 (معاينة صامتة) و media/x/<id>-1..4.jpg (لقطات) */
-window.CATS={v:'فيديوهات الذكاء الاصطناعي',m:'موشن جرافيك',d:'تصاميم السوشيال ميديا',s:'المواقع الإلكترونية'};
+/* بيانات الموقع. لإضافة عمل جديد:
+   1) حط الملف بمجلد media (فيديو: <id>.mp4 مع غلاف <id>.jpg، تصميم: d-<اسم>.jpg) ونسخة صغيرة بعرض 560 بـ media/t/<id>.webp
+   2) ضيف رقمه بخدمته تحت، واربطه بمشروع إذا الاسم مختلف
+   3) شغّل: node tools/build.js */
+window={};
 window.PHONE='970592681544';
-/* [رقم العمل, نوعه, المشروع] بترتيب ظهورهم بالمعرض */
-window.WORKS=[
-['rula','v','rula'],['s-hanadi','s','hanadi'],['m-shaban','m','shaban'],['d-frida2','d','frida'],
-['d-majd1','d','majd'],['seafood','v','seafood'],['d-shereen5','d','shereen'],['d-aura','d','aura'],['m-shaq','m','shaq'],['d-rukn1','d','rukn'],
-['travela','v','travela'],['d-hanadi4','d','hanadi'],['d-rania2','d','rania'],['d-rosemary','d','rosemary'],
-['hanadi','v','hanadi'],['d-frida5','d','frida'],['d-hseba','d','hseba'],['d-global1','d','global'],['svetee','v','svete'],['d-shereen2','d','shereen'],
-['s-muvara','s','muvara'],['d-frida3','d','frida'],['studiofocus','v','focus'],['d-european','d','european'],['d-rania1','d','rania'],['happygate','v','happygate'],
-['d-hanadi5','d','hanadi'],['d-lavera','d','lavera'],['m-fida','m','fida'],['d-rukn2','d','rukn'],['d-qashou','d','qashou'],['almond','v','almond'],
-['d-shereen3','d','shereen'],['d-kabul','d','kabul'],['asima','v','asima'],['d-frida1','d','frida'],['d-majd2','d','majd'],['d-rania3','d','rania'],
-['rtfit','v','rtfit'],['d-glow','d','glow'],['d-hanadi1','d','hanadi'],['m-manal','m','manal'],['d-shereen4','d','shereen'],['d-alwaad','d','alwaad'],
-['nabulsi','v','nabulsi'],['d-frida6','d','frida'],['d-hanadi3','d','hanadi'],['istanbul','v','istanbul'],['d-rania4','d','rania'],['d-whitelily','d','whitelily'],
-['m-almond','m','almond'],['d-shereen1','d','shereen'],['d-global2','d','global'],['d-frida4','d','frida'],['d-hanadi2','d','hanadi']
-].map(([id,cat,p])=>({id,cat,p}));
+/* الخدمات الأربع. works بترتيب ظهورها بالمعرض، [رقم العمل, المشروع] */
+window.SERVICES=[
+{cat:'v',slug:'ai',name:'فيديوهات بالذكاء الاصطناعي',short:'فيديو AI',en:'AI Commercials',cover:'rula',
+ line:'إعلانات سينمائية من الفكرة إلى المونتاج.',want:'فيديو إعلاني بالذكاء الاصطناعي',
+ works:[['rula','rula'],['travela','travela'],['svetee','svete'],['hanadi','hanadi'],['studiofocus','focus'],['seafood','seafood'],['happygate','happygate'],['nabulsi','nabulsi'],['almond','almond'],['asima','asima'],['rtfit','rtfit'],['istanbul','istanbul']]},
+{cat:'m',slug:'motion',name:'موشن جرافيك',short:'موشن',en:'Motion Graphics',cover:'m-shaban',
+ line:'رسم يتحرّك ليشرح فكرتك في أقل من دقيقة.',want:'فيديو موشن جرافيك',
+ works:[['m-shaban','shaban'],['m-shaq','shaq'],['m-manal','manal'],['m-fida','fida'],['m-almond','almond']]},
+/* كل 9 تصاميم مجموعة: الأول كبير، بعده 4، وبعدهم صف من 4 */
+{cat:'d',slug:'social',name:'تصاميم السوشيال ميديا',short:'سوشيال',en:'Social Media Design',cover:'d-frida2',
+ line:'اضغط على أي تصميم لتشوفه بحجمه الكامل.',want:'تصاميم سوشيال ميديا',
+ works:[['d-frida2','frida'],['d-frida5','frida'],['d-frida3','frida'],['d-frida1','frida'],['d-frida6','frida'],['d-aura','aura'],['d-majd1','majd'],['d-hseba','hseba'],['d-rosemary','rosemary'],
+  ['d-hanadi4','hanadi'],['d-hanadi1','hanadi'],['d-hanadi2','hanadi'],['d-hanadi3','hanadi'],['d-hanadi5','hanadi'],['d-european','european'],['d-global1','global'],['d-lavera','lavera'],['d-kabul','kabul'],
+  ['d-shereen5','shereen'],['d-shereen1','shereen'],['d-shereen2','shereen'],['d-shereen3','shereen'],['d-shereen4','shereen'],['d-rukn1','rukn'],['d-majd2','majd'],['d-glow','glow'],['d-global2','global'],
+  ['d-rania2','rania'],['d-rania1','rania'],['d-rania3','rania'],['d-rania4','rania'],['d-whitelily','whitelily'],['d-rukn2','rukn'],['d-qashou','qashou'],['d-alwaad','alwaad'],['d-frida4','frida']]},
+{cat:'s',slug:'web',name:'المواقع الإلكترونية',short:'مواقع',en:'Web Development',cover:'s-hanadi',
+ line:'متاجر حقيقية شغّالة الآن، على الكمبيوتر والجوال.',want:'موقع إلكتروني',
+ works:[['s-hanadi','hanadi'],['s-muvara','muvara']]}
+];
 /* bg/ink ألوان عالم المشروع، lines اسم المشروع مقسوم أسطر، idea الفكرة، craft التنفيذ */
 window.PROJECTS={
 rula:{name:'Dr. Rula Elhaj',lines:['Dr. Rula','Elhaj'],kind:'عيادة أسنان',bg:'#e9bf92',ink:'#33190a',
@@ -118,7 +125,7 @@ whitelily:{name:'White Lily',lines:['White','Lily'],kind:'عناية بالبش�
  idea:'خدمات العيادة كملصقات مرتّبة تشير لها الشخصية بنفسها.',
  craft:'بورتريه دافئ وبطاقات مائلة بخط واضح لكل خدمة.'}
 };
-/* المشاريع اللي بتاخد الشاشة كاملة */
-window.SELECTED=[['rula','rula'],['shaban','m-shaban'],['hanadi','hanadi'],['travela','travela'],['svete','svetee'],['seafood','seafood']];
 /* ترتيب خلايا فيديو اللانهاية loop.mp4 (6 أعمدة × 4 صفوف) */
 window.CELLS='rula d-majd1 seafood m-shaban hanadi travela d-aura svetee m-shaq studiofocus d-rosemary happygate m-fida d-hseba asima almond d-european rtfit m-manal d-lavera istanbul m-almond d-global1 nabulsi'.split(' ');
+
+module.exports=window;

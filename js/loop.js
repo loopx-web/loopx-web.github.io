@@ -49,7 +49,7 @@ export function createLoop(cv,{still=false,onHover=()=>{},onPick=()=>{},onReady=
   const size=()=>{const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||(w===W&&h===H))return;W=w;H=h;
     R.setPixelRatio(Math.min(devicePixelRatio,small?1.75:1.75));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
     VH=2*cam.position.z*Math.tan(cam.fov*Math.PI/360);VW=VH*cam.aspect;tall=w/h<.85;
-    if(tall){A=VH*.262;B=VW*.36;D=.9;S=VW*.172;cy=VH*.15}else{A=Math.min(VW*.43,VH*.9);B=Math.min(VH*.185,A*.5);D=1.5;S=Math.min(A*.205,VH*.155);cy=VH*.105}
+    if(tall){A=VH*.236;B=VW*.36;D=.9;S=VW*.165;cy=VH*.135}else{A=Math.min(VW*.43,VH*.9);B=Math.min(VH*.185,A*.5);D=1.5;S=Math.min(A*.205,VH*.155);cy=VH*(small?.19:.105)}
     const v=new T.Vector3(),q=new T.Vector3(),L=[0];P(0,q);const M=720;for(let i=1;i<=M;i++){P(i/M,v);L.push(L[i-1]+v.distanceTo(q));q.copy(v)}
     table=[];let j=0;for(let i=0;i<=M;i++){const g=i/M*L[M];while(L[j+1]<g&&j<M-1)j++;table.push((j+(g-L[j])/(L[j+1]-L[j]||1))/M)}
     line.geometry.dispose();line.geometry=new T.TubeGeometry(new Path(),260,tall?.035:.045,10,true)};

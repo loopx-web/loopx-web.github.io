@@ -7,20 +7,20 @@ window.PHONE='970592681544';
 /* الخدمات الأربع. works بترتيب ظهورها بالمعرض، [رقم العمل, المشروع] */
 window.SERVICES=[
 {cat:'v',slug:'ai',name:'فيديوهات بالذكاء الاصطناعي',short:'فيديو AI',en:'AI Commercials',cover:'rula',
- line:'إعلانات سينمائية من الفكرة إلى المونتاج.',want:'فيديو إعلاني بالذكاء الاصطناعي',
+ line:'إعلانات سينمائية من الفكرة إلى المونتاج.',want:'فيديو إعلاني بالذكاء الاصطناعي',about:'إعلان كامل من الفكرة والمشاهد إلى المونتاج، بدون يوم تصوير.',
  works:[['rula','rula'],['travela','travela'],['svetee','svete'],['hanadi','hanadi'],['studiofocus','focus'],['seafood','seafood'],['happygate','happygate'],['nabulsi','nabulsi'],['almond','almond'],['asima','asima'],['rtfit','rtfit'],['istanbul','istanbul']]},
 {cat:'m',slug:'motion',name:'موشن جرافيك',short:'موشن',en:'Motion Graphics',cover:'m-shaban',
- line:'رسم يتحرّك ليشرح فكرتك في أقل من دقيقة.',want:'فيديو موشن جرافيك',
+ line:'رسم يتحرّك ليشرح فكرتك في أقل من دقيقة.',want:'فيديو موشن جرافيك',about:'رسوم وشخصيات متحركة تشرح خدمتك أو منتجك ببساطة.',
  works:[['m-shaban','shaban'],['m-shaq','shaq'],['m-manal','manal'],['m-fida','fida'],['m-almond','almond']]},
 /* كل 9 تصاميم مجموعة: الأول كبير، بعده 4، وبعدهم صف من 4 */
 {cat:'d',slug:'social',name:'تصاميم السوشيال ميديا',short:'سوشيال',en:'Social Media Design',cover:'d-frida2',
- line:'اضغط على أي تصميم لتشوفه بحجمه الكامل.',want:'تصاميم سوشيال ميديا',
+ line:'اضغط على أي تصميم لتشوفه بحجمه الكامل.',want:'تصاميم سوشيال ميديا',about:'بوستات وحملات بهوية واحدة، جاهزة للنشر.',
  works:[['d-frida2','frida'],['d-frida5','frida'],['d-frida3','frida'],['d-frida1','frida'],['d-frida6','frida'],['d-aura','aura'],['d-majd1','majd'],['d-hseba','hseba'],['d-rosemary','rosemary'],
   ['d-hanadi4','hanadi'],['d-hanadi1','hanadi'],['d-hanadi2','hanadi'],['d-hanadi3','hanadi'],['d-hanadi5','hanadi'],['d-european','european'],['d-global1','global'],['d-lavera','lavera'],['d-kabul','kabul'],
   ['d-shereen5','shereen'],['d-shereen1','shereen'],['d-shereen2','shereen'],['d-shereen3','shereen'],['d-shereen4','shereen'],['d-rukn1','rukn'],['d-majd2','majd'],['d-glow','glow'],['d-global2','global'],
   ['d-rania2','rania'],['d-rania1','rania'],['d-rania3','rania'],['d-rania4','rania'],['d-whitelily','whitelily'],['d-rukn2','rukn'],['d-qashou','qashou'],['d-alwaad','alwaad'],['d-frida4','frida']]},
 {cat:'s',slug:'web',name:'المواقع الإلكترونية',short:'مواقع',en:'Web Development',cover:'s-hanadi',
- line:'متاجر حقيقية شغّالة الآن، على الكمبيوتر والجوال.',want:'موقع إلكتروني',
+ line:'متاجر حقيقية شغّالة الآن، على الكمبيوتر والجوال.',want:'موقع إلكتروني',about:'متاجر ومواقع مرتّبة وسهلة على الكمبيوتر والجوال.',
  works:[['s-hanadi','hanadi'],['s-muvara','muvara']]}
 ];
 /* bg/ink ألوان عالم المشروع، lines اسم المشروع مقسوم أسطر، idea الفكرة، craft التنفيذ */

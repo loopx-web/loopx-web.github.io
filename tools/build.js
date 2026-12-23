@@ -1,7 +1,7 @@
 // يبني index.html وصفحات المعارض من tools/data.js:  node tools/build.js
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const{SERVICES,PROJECTS:P,PHONE,CELLS}=require('./data.js');
-const R=path.join(__dirname,'..'),V=51,SITE='https://loopx-web.github.io/';
+const R=path.join(__dirname,'..'),V=53,SITE='https://loopx-web.github.io/';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 const secs=id=>Math.round(+execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',path.join(R,'media',id+'.mp4')]));
@@ -9,8 +9,8 @@ const time=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const LOGO=`<svg viewBox="0 0 120 64" fill="none" aria-hidden="true"><path d="M60 34C44 10 12 8 12 34s32 24 48 0 48-26 48 0-32 24-48 0Z" stroke="#4fb0ff" stroke-width="14"/><circle cx="106" cy="8" r="7" fill="#ffc62e"/></svg><span>Loop<b>X</b></span>`;
 const ICON=`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23061640'/%3E%3Cpath d='M60 62C46 40 16 40 16 62s30 22 44 0 44-22 44 0-30 22-44 0Z' fill='none' stroke='%234fb0ff' stroke-width='13'/%3E%3Ccircle cx='98' cy='34' r='8' fill='%23ffc62e'/%3E%3C/svg%3E`;
 
-const head=({b,title,desc,url,og,extra=''})=>`<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+const head=({b,lite,title,desc,url,og,extra=''})=>`<!DOCTYPE html>
+<html lang="ar" dir="rtl"${lite?' class="lite"':''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -28,7 +28,7 @@ const head=({b,title,desc,url,og,extra=''})=>`<!DOCTYPE html>
 ${extra}</head>`;
 const bar=(b,on)=>`<header id="bar">
   <a class="logo" href="${b||'./'}" aria-label="LoopX، الصفحة الرئيسية">${LOGO}</a>
-  <nav aria-label="الخدمات">${SERVICES.map(s=>`<a href="${b}${s.slug}/"${s===on?' aria-current="page"':''}>${s.short}</a>`).join('')}</nav>
+  <nav aria-label="القائمة">${on?'':'<a href="#about">من نحن</a>'}${SERVICES.map(s=>`<a href="${b}${s.slug}/"${s===on?' aria-current="page"':''}>${s.short}</a>`).join('')}</nav>
   ${on?`<a class="back" href="../">كل الخدمات</a>`:`<a class="go" href="${wa('مرحبا LoopX، بدي أبدأ مشروع')}" target="_blank" rel="noopener">ابدأ مشروعك</a>`}
 </header>`;
 const cards=(b,list,h)=>`<ul class="cards n${list.length}">${list.map(s=>`<li><a href="${b}${s.slug}/"><span><${h}>${s.name}</${h}><i lang="en" dir="ltr">${s.en}</i></span><img src="${b}media/t/${s.cover}.webp" alt="" width="560" height="${s.cat==='d'?700:996}" decoding="async"></a></li>`).join('')}</ul>`;
@@ -51,12 +51,14 @@ ${bar('')}
   <div class="head"><h1><span>إبداع بلا حدود.</span> <span>تأثير يصنع الفرق.</span></h1><p>نحوّل الأفكار إلى تجارب رقمية تلفت الأنظار، وتمنح علامتك التجارية حضوراً مختلفاً.</p></div>
   <nav id="services" aria-label="اختر الخدمة وشاهد أعمالها">${cards('',SERVICES,'h2')}</nav>
 </section>
-<section id="reel" aria-label="مونتاج من أعمالنا"><div class="frame"><video muted loop playsinline preload="none" data-wide="media/showreel.mp4" data-tall="media/showreel-m.mp4" poster="media/showreel.jpg" aria-label="مونتاج صامت من فيديوهات LoopX"></video></div><button id="hold" aria-label="إيقاف المونتاج"></button></section>
 <a id="offers" href="${wa('مرحبا LoopX، بدي أعرف عروض نهاية سنة 2026')}" target="_blank" rel="noopener" aria-label="عروض نهاية سنة 2026، اسألنا عنها على واتساب">${`<ul aria-hidden="true">${OFFERS.map(t=>`<li>${t}</li>`).join('').repeat(2)}</ul>`.repeat(2)}</a>
+<section id="about"><div><h2>من نحن</h2><p>LoopX وكالة إبداعية رقمية. نكتب الفكرة، ونخرجها، ونحرّكها، ونبني لها موقعاً. فريق واحد يرافق مشروعك من أول محادثة حتى النشر.</p></div>
+<div><h2>رؤيتنا</h2><p>أن يكون لكل مشروع، مهما كان حجمه، حضور رقمي بمستوى العلامات الكبيرة. الإعلان الجيد لا يقاطع الناس، بل يجعلهم يتوقّفون بإرادتهم.</p></div></section>
+<section id="what"><h2>خدماتنا</h2><ul>${SERVICES.map(s=>`<li><a href="${s.slug}/"><h3>${s.name}</h3><p>${s.about}</p><span>شاهد الأعمال</span></a></li>`).join('')}</ul></section>
 <section id="start"><h2>مشروعك القادم يستحق أن يكون مختلفاً.</h2><a class="btn" href="${wa('مرحبا LoopX، بدي أبدأ مشروع')}" target="_blank" rel="noopener">احكي معنا على واتساب</a></section>
 </main>
 ${foot('')}
-<script type="module" src="js/home.js?v=${V}"></script>
+<script type="module" src="js/glass.js?v=${V}"></script><script type="module" src="js/home.js?v=${V}"></script>
 </body>
 </html>
 `;
@@ -73,7 +75,7 @@ const item=(s,[id,p],i)=>{const q=P[p],ask=`مرحبا LoopX، عجبني عمل
 const site=(s,[id,p])=>{const q=P[p],w=`../media/w/${q.site}`;return`<article class="site" id="${id}"><div class="mock"><div class="laptop"><div class="scr"><img src="${w}.webp" width="1100" height="3972" alt="متجر ${esc(q.name)} على الكمبيوتر" decoding="async"></div><i></i></div><div class="phone"><div class="scr"><img src="${w}-m.webp" width="440" height="4738" alt="متجر ${esc(q.name)} على الجوال" decoding="async"></div></div></div>
   <div class="about"><h2>${esc(q.name)}</h2><p>${esc(q.kind)}</p><a class="btn" href="${q.url}" target="_blank" rel="noopener">زيارة الموقع</a><a class="btn line" href="${wa(`مرحبا LoopX، عجبني موقع "${q.name}" وبدي موقع مشابه`)}" target="_blank" rel="noopener">اطلب خدمة مشابهة</a></div></article>`};
 for(const s of SERVICES){const n=s.works.length,ask=wa(`مرحبا LoopX، بدي ${s.want}`),url=`${SITE}${s.slug}/`;
-const page=`${head({b:'../',title:`${s.name} | LoopX`,desc:`${s.name} من LoopX: ${s.line} شاهد الأعمال واطلب خدمة مشابهة على واتساب.`,url,og:`og-${s.slug}.jpg`})}
+const page=`${head({b:'../',lite:!film(s),title:`${s.name} | LoopX`,desc:`${s.name} من LoopX: ${s.line} شاهد الأعمال واطلب خدمة مشابهة على واتساب.`,url,og:`og-${s.slug}.jpg`})}
 <body class="gal ${s.cat}">
 <a class="skip" href="#works">انتقل إلى الأعمال</a>
 ${bar('../',s)}
@@ -85,7 +87,7 @@ ${s.cat==='s'?`<div id="works">${s.works.map(w=>site(s,w)).join('\n')}</div>`:`<
 </main>
 ${foot('../')}
 <div id="dock"><a class="btn" href="${ask}" target="_blank" rel="noopener">اطلب خدمة مشابهة</a></div>
-<script type="module" src="../js/gallery.js?v=${V}"></script>
+<script type="module" src="../js/glass.js?v=${V}"></script><script type="module" src="../js/gallery.js?v=${V}"></script>
 </body>
 </html>
 `;

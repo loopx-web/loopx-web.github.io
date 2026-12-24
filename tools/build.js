@@ -1,7 +1,7 @@
 // يبني index.html وصفحات المعارض من tools/data.js:  node tools/build.js
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const{SERVICES,PROJECTS:P,PHONE,CELLS}=require('./data.js');
-const R=path.join(__dirname,'..'),V=53,SITE='https://loopx-web.github.io/';
+const R=path.join(__dirname,'..'),V=54,SITE='https://loopx-web.github.io/';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 const secs=id=>Math.round(+execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',path.join(R,'media',id+'.mp4')]));

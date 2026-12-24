@@ -49,12 +49,14 @@ const draw=now=>{const t=still?0:now/1000,as=Math.min(1.25,Math.max(.62,W/H*.72)
 const loop=now=>{raf=requestAnimationFrame(loop);const dt=now-last,busy=now<awake;
   /* 60 إطار وقت الحركة، 30 وقت الهدوء */if(!busy&&dt<30)return;last=now;
   if(document.documentElement.classList.contains('lock'))return;
-  if(busy&&dt<200){slow+=dt;if(++cnt===40){if(slow/40>27&&q>.6){q=Math.max(.6,q*.75);size()}slow=cnt=0}}
+  /* جهاز بطيء: نخفف الدقة، وإذا ضل بطيء بيثبت الزجاج بمكانه */if(busy&&dt<250&&now>1200){slow+=dt;if(++cnt===18){if(slow/18>40){if(q>.6){q=Math.max(.6,q*.6);size()}else return freeze()}slow=cnt=0}}
   const k=1-Math.exp(-Math.min(dt,100)/110);sx+=(mx-sx)*k;sy+=(my-sy)*k;yy+=(scrollY-yy)*(1-Math.exp(-Math.min(dt,100)/70));draw(now)};
-const go=()=>{cancelAnimationFrame(raf);last=performance.now();if(!document.hidden)raf=requestAnimationFrame(loop)};
+let calm=still;try{calm=calm||!!sessionStorage.glassCalm}catch{}
+const freeze=()=>{cancelAnimationFrame(raf);calm=true;cv.dataset.calm=1;try{sessionStorage.glassCalm=1}catch{}};
+const go=()=>{cancelAnimationFrame(raf);if(calm)return;last=performance.now();if(!document.hidden)raf=requestAnimationFrame(loop)};
 size();draw(0);cv.classList.add('on');
 let w0=innerWidth;addEventListener('resize',()=>{if(small&&innerWidth===w0)return;w0=innerWidth;size();draw(last)});
-if(!still){addEventListener('scroll',()=>awake=performance.now()+500,{passive:true});
+if(!calm){addEventListener('scroll',()=>awake=performance.now()+500,{passive:true});
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2;awake=performance.now()+700},{passive:true});
   document.addEventListener('visibilitychange',go);go()}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);cv.style.opacity=0});
